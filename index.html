@@ -112,7 +112,6 @@ html:lang(ja) body,html:lang(zh-Hans) body,html:lang(zh-Hant) body{font-family:i
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* 청람: 학년 색은 띠로만 */
-.langs{display:none}
 .card{border-top:5px solid var(--c)}
 .card:hover{border-color:var(--line);border-top-color:var(--c)}
 .ph .gr{color:var(--head);background:var(--bg)}
@@ -146,7 +145,7 @@ html:lang(ja) body,html:lang(zh-Hans) body,html:lang(zh-Hant) body{font-family:i
 </div></div>
 <main class="wrap" id="list"></main>
 <div class="wrap"><div class="empty" id="empty"></div>
-<div class="foot">국립 청람이능학교 · @NN.zip</div></div>
+<div class="foot">CHEONGRAM NATIONAL ESPER SCHOOL · @NN.zip</div></div>
 
 <div class="dlg" id="dlg"><div class="box" id="box"></div></div>
 
@@ -158,121 +157,126 @@ html:lang(ja) body,html:lang(zh-Hans) body,html:lang(zh-Hant) body{font-family:i
    번역을 넣을 땐 [ ] 안에 [한국어, English, 日本語, 简体, 繁體, Español] 순서로 늘리고 LANGS에 언어를 더해요. */
 
 const DEPTS = [
-  { no:"01", en:"", color:"#1F3A8A", label:["고등부 3학년"], people:[
-    { name:["사공묵"], rank:["고3 · 1반"], sex:"m", age:"18", grade:"S", height:193, bday:"08-15",
-      tags:[["능청"],["친화력"],["맵찔이"]], kind:["치유계"], ability:["불사"],
-      note:["다쳐도 금방 낫는 보건실 단골. 화분은 키우는 족족 죽인다."], img:"" },
-    { name:["연혜성"], rank:["고3 · 1반 · 학생회장"], sex:"m", age:"18", grade:"A", height:187, bday:"11-11",
-      tags:[["능구렁이"],["늘 웃는 얼굴"],["기계치"]], kind:["정신계"], ability:["독심술"],
-      note:["다 알면서 모른 척하는 학생회장."], img:"" },
+  { no:"01", en:"High School · Year 3", color:"#1F3A8A", label:["고등부 3학년", "High School · Year 3", "高等部3年", "高中部三年级", "高中部三年級", "Superior · 3.º"], people:[
+    { name:["사공묵", "Sagong Muk", "サゴン・ムク", "司空默", "司空默", "Sagong Muk"], rank:["고3 · 1반", "High 3 · Class 1", "高3・1組", "高三 · 1班", "高三 · 1班", "Sup. 3.º · Grupo 1"], sex:"m", age:"18", grade:"S", height:193, bday:"08-15",
+      tags:[["능청", "Smooth talker", "飄々", "油嘴滑舌", "油嘴滑舌", "Desenfadado"],["친화력", "Friendly", "人懐っこい", "自来熟", "自來熟", "Sociable"],["맵찔이", "Can’t handle spice", "辛いもの苦手", "怕辣", "怕辣", "No aguanta el picante"]], kind:["치유계", "Healing", "治癒系", "治愈系", "治癒系", "Curación"], ability:["불사", "Immortality", "不死", "不死", "不死", "Inmortalidad"],
+      note:["다쳐도 금방 낫는 보건실 단골. 화분은 키우는 족족 죽인다.", "A regular at the nurse’s office who heals fast. Kills every plant he tries to grow.", "怪我してもすぐ治る保健室の常連。育てた鉢植えは片っ端から枯らす。", "受了伤也很快痊愈的医务室常客。养什么花死什么花。", "受了傷也很快痊癒的醫務室常客。養什麼花死什麼花。", "Habitual de la enfermería que se cura enseguida. Mata cualquier planta que cuide."], img:"https://i.ibb.co/fdZRRQHt/1.png" },
+    { name:["연혜성", "Yeon Hyeseong", "ヨン・ヘソン", "延彗星", "延彗星", "Yeon Hyeseong"], rank:["고3 · 1반 · 학생회장", "High 3 · Class 1 · Student Council President", "高3・1組・生徒会長", "高三 · 1班 · 学生会长", "高三 · 1班 · 學生會長", "Sup. 3.º · Grupo 1 · presidente del consejo estudiantil"], sex:"m", age:"18", grade:"A", height:187, bday:"11-11",
+      tags:[["능구렁이", "Sly", "食えない", "老狐狸", "老狐狸", "Astuto"],["늘 웃는 얼굴", "Always smiling", "いつも笑顔", "总是笑眯眯", "總是笑瞇瞇", "Siempre sonríe"],["기계치", "Bad with machines", "機械音痴", "机械白痴", "機械白痴", "Negado con las máquinas"]], kind:["정신계", "Mental", "精神系", "精神系", "精神系", "Mental"], ability:["독심술", "Mind Reading", "読心術", "读心术", "讀心術", "Lectura mental"],
+      note:["다 알면서 모른 척하는 학생회장.", "The council president who knows everything and pretends not to.", "全部わかっていて知らないふりをする生徒会長。", "什么都知道却装作不知道的学生会长。", "什麼都知道卻裝作不知道的學生會長。", "El presidente del consejo que lo sabe todo y finge no saber nada."], img:"https://i.ibb.co/zW9bJgRw/2.png" },
   ]},
-  { no:"02", en:"", color:"#E53935", label:["고등부 2학년"], people:[
-    { name:["차무연"], rank:["고2 · 1반 · 반장"], sex:"m", age:"17", grade:"S", height:196, bday:"10-12",
-      tags:[["장난기"],["든든함"],["길치"]], kind:["조작계"], ability:["대기 조종"],
-      note:["장난스러운 반장. 일이 터지면 제일 먼저 뛴다."], img:"" },
-    { name:["홍여울"], rank:["고2 · 1반"], sex:"m", age:"17", grade:"S", height:187, bday:"12-25",
-      tags:[["느긋함"],["다정함"],["아침잠"]], kind:["정신계"], ability:["텔레파시"],
-      note:["오컬트 동아리 「가나안」 부장. 괴담보다 사람을 좋아한다."], img:"" },
-    { name:["명이한"], rank:["고2 · 2반"], sex:"m", age:"17", grade:"S", height:191, bday:"08-10",
-      tags:[["귀찮음"],["무덤덤"],["낮잠"]], kind:["조작계"], ability:["중력 조작"],
-      note:["옥상 구석이 낮잠 자리. 수면 안대를 이마에 걸치고 다닌다."], img:"" },
+  { no:"02", en:"High School · Year 2", color:"#E53935", label:["고등부 2학년", "High School · Year 2", "高等部2年", "高中部二年级", "高中部二年級", "Superior · 2.º"], people:[
+    { name:["차무연", "Cha Muyeon", "チャ・ムヨン", "车武延", "車武延", "Cha Muyeon"], rank:["고2 · 1반 · 반장", "High 2 · Class 1 · Class Rep", "高2・1組・学級委員長", "高二 · 1班 · 班长", "高二 · 1班 · 班長", "Sup. 2.º · Grupo 1 · delegado"], sex:"m", age:"17", grade:"S", height:196, bday:"10-12",
+      tags:[["장난기", "Playful", "いたずら好き", "爱捣蛋", "愛搗蛋", "Bromista"],["든든함", "Dependable", "頼れる", "靠得住", "靠得住", "De fiar"],["길치", "No sense of direction", "方向音痴", "路痴", "路痴", "Se pierde siempre"]], kind:["조작계", "Manipulation", "操作系", "操作系", "操作系", "Manipulación"], ability:["대기 조종", "Air Control", "大気操作", "大气操控", "大氣操控", "Control del aire"],
+      note:["장난스러운 반장. 일이 터지면 제일 먼저 뛴다.", "A playful class rep. First to run when trouble breaks out.", "ふざけた学級委員長。事件が起きれば真っ先に走り出す。", "爱闹的班长。一出事就第一个冲上去。", "愛鬧的班長。一出事就第一個衝上去。", "Un delegado bromista. El primero en correr cuando algo pasa."], img:"https://i.ibb.co/xtXZfBVY/3.png" },
+    { name:["홍여울", "Hong Yeoul", "ホン・ヨウル", "洪汝蔚", "洪汝蔚", "Hong Yeoul"], rank:["고2 · 1반", "High 2 · Class 1", "高2・1組", "高二 · 1班", "高二 · 1班", "Sup. 2.º · Grupo 1"], sex:"m", age:"17", grade:"S", height:187, bday:"12-25",
+      tags:[["느긋함", "Laid-back", "のんびり", "慢悠悠", "慢悠悠", "Tranquilo"],["다정함", "Kind", "優しい", "温柔", "溫柔", "Amable"],["아침잠", "Hates mornings", "朝が弱い", "爱赖床", "愛賴床", "Odia madrugar"]], kind:["정신계", "Mental", "精神系", "精神系", "精神系", "Mental"], ability:["텔레파시", "Telepathy", "テレパシー", "心灵感应", "心靈感應", "Telepatía"],
+      note:["오컬트 동아리 「가나안」 부장. 괴담보다 사람을 좋아한다.", "Head of the occult club 「Canaan」. Likes people more than ghost stories.", "オカルト同好会「カナン」部長。怪談より人が好き。", "灵异社团「迦南」社长。比起怪谈更喜欢人。", "靈異社團「迦南」社長。比起怪談更喜歡人。", "Jefe del club de ocultismo 「Canaán」. Le gusta más la gente que los cuentos de fantasmas."], img:"https://i.ibb.co/HLnd9wgH/4.png" },
+    { name:["명이한", "Myeong Ihan", "ミョン・イハン", "明夷寒", "明夷寒", "Myeong Ihan"], rank:["고2 · 2반", "High 2 · Class 2", "高2・2組", "高二 · 2班", "高二 · 2班", "Sup. 2.º · Grupo 2"], sex:"m", age:"17", grade:"S", height:191, bday:"08-10",
+      tags:[["귀찮음", "Can’t be bothered", "面倒くさがり", "嫌麻烦", "嫌麻煩", "Perezoso"],["무덤덤", "Unfazed", "無頓着", "淡定", "淡定", "Impasible"],["낮잠", "Naps", "昼寝", "午睡", "午睡", "Siestas"]], kind:["조작계", "Manipulation", "操作系", "操作系", "操作系", "Manipulación"], ability:["중력 조작", "Gravity Manipulation", "重力操作", "重力操控", "重力操控", "Manipulación de la gravedad"],
+      note:["옥상 구석이 낮잠 자리. 수면 안대를 이마에 걸치고 다닌다.", "Naps in a corner of the rooftop. Wears a sleep mask pushed up on his forehead.", "屋上の隅が昼寝スポット。アイマスクを額にかけて歩く。", "天台角落是他的午睡地盘。眼罩总挂在额头上。", "天台角落是他的午睡地盤。眼罩總掛在額頭上。", "Duerme la siesta en un rincón de la azotea. Lleva el antifaz subido en la frente."], img:"https://i.ibb.co/tw9qXTPL/5.png" },
   ]},
-  { no:"03", en:"", color:"#F5821F", label:["고등부 1학년"], people:[
-    { name:["탁나비"], rank:["고1 · 1반"], sex:"f", age:"16", grade:"B", height:168, bday:"06-06",
-      tags:[["해맑음"],["4차원"],["해부광"]], kind:["특이계"], ability:["침식 흡수"],
-      note:["해부 실습 날만 기다리는 생물부. 악의는 없는데 선도 없다."], img:"" },
-    { name:["위재이"], rank:["고1 · 2반"], sex:"m", age:"16", grade:"B", height:184, bday:"02-29",
-      tags:[["짠돌이"],["쾌남"],["승부욕"]], kind:["특이계"], ability:["능력 봉인"],
-      note:["매점 내기 상습범. 자꾸 잊어버려서 메모를 달고 산다."], img:"" },
+  { no:"03", en:"High School · Year 1", color:"#F5821F", label:["고등부 1학년", "High School · Year 1", "高等部1年", "高中部一年级", "高中部一年級", "Superior · 1.º"], people:[
+    { name:["탁나비", "Tak Nabi", "タク・ナビ", "卓蝶", "卓蝶", "Tak Nabi"], rank:["고1 · 1반", "High 1 · Class 1", "高1・1組", "高一 · 1班", "高一 · 1班", "Sup. 1.º · Grupo 1"], sex:"f", age:"16", grade:"B", height:168, bday:"06-06",
+      tags:[["해맑음", "Cheerful", "天真爛漫", "天真烂漫", "天真爛漫", "Alegre"],["4차원", "Quirky", "不思議ちゃん", "脑回路清奇", "腦迴路清奇", "Rarita"],["해부광", "Loves dissection", "解剖好き", "解剖狂", "解剖狂", "Fan de la disección"]], kind:["특이계", "Anomalous", "特異系", "特异系", "特異系", "Anómalo"], ability:["침식 흡수", "Erosion Absorption", "侵食吸収", "侵蚀吸收", "侵蝕吸收", "Absorción de la Erosión"],
+      note:["해부 실습 날만 기다리는 생물부. 악의는 없는데 선도 없다.", "A biology club member who lives for dissection day. No malice, but no limits either.", "解剖実習の日だけを待つ生物部。悪気はないが加減もない。", "只盼着解剖实习日的生物社成员。没有恶意，也没有分寸。", "只盼著解剖實習日的生物社成員。沒有惡意，也沒有分寸。", "Del club de biología, solo espera el día de disección. Sin malicia, pero sin límites."], img:"https://i.ibb.co/dsjF1M9z/6.png" },
+    { name:["위재이", "Wi Jaei", "ウィ・ジェイ", "魏在伊", "魏在伊", "Wi Jaei"], rank:["고1 · 2반", "High 1 · Class 2", "高1・2組", "高一 · 2班", "高一 · 2班", "Sup. 1.º · Grupo 2"], sex:"m", age:"16", grade:"B", height:184, bday:"02-29",
+      tags:[["짠돌이", "Penny-pincher", "ケチ", "小气鬼", "小氣鬼", "Tacaño"],["쾌남", "Easygoing", "快男子", "爽快", "爽快", "Campechano"],["승부욕", "Competitive", "負けず嫌い", "好胜", "好勝", "Competitivo"]], kind:["특이계", "Anomalous", "特異系", "特异系", "特異系", "Anómalo"], ability:["능력 봉인", "Power Sealing", "能力封印", "能力封印", "能力封印", "Sellado de poderes"],
+      note:["매점 내기 상습범. 자꾸 잊어버려서 메모를 달고 산다.", "Serial snack-bar bettor. Keeps forgetting things, so he lives on memos.", "購買の賭けの常習犯。すぐ忘れるのでメモが手放せない。", "小卖部打赌的惯犯。老是忘事，离不开便条。", "福利社打賭的慣犯。老是忘事，離不開便條。", "Apostador habitual de la cafetería. Lo olvida todo, así que vive de notas."], img:"https://i.ibb.co/G3cHws7Q/7.png" },
   ]},
-  { no:"04", en:"", color:"#F5C400", label:["중등부 3학년"], people:[
-    { name:["원새벽"], rank:["중3 · 1반"], sex:"m", age:"15", grade:"A", height:186, bday:"03-06",
-      tags:[["넉살"],["분위기 메이커"],["아재 취향"]], kind:["특이계"], ability:["소환문"],
-      note:["문 하나로 지각을 면한다. 트로트를 듣는다."], img:"" },
-    { name:["채이레"], rank:["중3 · 1반 · 학생회 회계"], sex:"f", age:"15", grade:"S", height:172, bday:"09-09",
-      tags:[["무뚝뚝"],["똑 부러짐"],["허당"]], kind:["감지계"], ability:["감정"],
-      note:["숫자 틀리는 걸 못 참는 전교 1등 후보."], img:"" },
-    { name:["사현서"], rank:["중3 · 2반"], sex:"m", age:"15", grade:"S", height:185, bday:"04-01",
-      tags:[["냉정"],["통제광"],["정리 강박"]], kind:["조작계"], ability:["플라즈마"],
-      note:["각 잡힌 교복에 차가운 말. 쌍둥이 동생을 과보호한다."], img:"" },
-    { name:["사현우"], rank:["중3 · 3반"], sex:"m", age:"15", grade:"S", height:185, bday:"04-02",
-      tags:[["조용함"],["내성적"],["접촉 회피"]], kind:["조작계"], ability:["절대영도"],
-      note:["말끝을 흐리는 쌍둥이 동생. 얼굴엔 늘 반창고."], img:"" },
-    { name:["주연호"], rank:["중3 · 2반"], sex:"m", age:"15", grade:"—", height:184, bday:"12-01",
-      tags:[["시니컬"],["무표정"],["관찰자"]], kind:["특기생"], ability:["체스"],
-      note:["거짓말을 귀신같이 알아채는 체스 우승자."], img:"" },
-    { name:["해원영"], rank:["중3 · 1반"], sex:"f", age:"15", grade:"—", height:165, bday:"05-12",
-      tags:[["밝음"],["노력파"],["고집"]], kind:["특기생"], ability:["응급 처치"],
-      note:["허리에 구급 파우치. 각성시켜 달라고 매일 조른다."], img:"" },
-    { name:["제태하"], rank:["중3 · 3반"], sex:"m", age:"15", grade:"S", height:163, bday:"06-15",
-      tags:[["과격함"],["제멋대로"],["칭찬에 약함"]], kind:["조작계"], ability:["낙뢰"],
-      note:["기분이 나쁘면 형광등이 깜빡인다."], img:"" },
+  { no:"04", en:"Middle School · Year 3", color:"#F5C400", label:["중등부 3학년", "Middle School · Year 3", "中等部3年", "初中部三年级", "初中部三年級", "Secundaria · 3.º"], people:[
+    { name:["원새벽", "Won Saebyeok", "ウォン・セビョク", "元晨", "元晨", "Won Saebyeok"], rank:["중3 · 1반", "Middle 3 · Class 1", "中3・1組", "初三 · 1班", "初三 · 1班", "Sec. 3.º · Grupo 1"], sex:"m", age:"15", grade:"A", height:186, bday:"03-06",
+      tags:[["넉살", "Cheeky", "図太い", "脸皮厚", "臉皮厚", "Descarado"],["분위기 메이커", "Mood maker", "ムードメーカー", "开心果", "開心果", "Alma de la fiesta"],["아재 취향", "Old-man taste", "おじさん趣味", "大叔口味", "大叔口味", "Gustos de abuelo"]], kind:["특이계", "Anomalous", "特異系", "特异系", "特異系", "Anómalo"], ability:["소환문", "Summoning Door", "召喚門", "召唤门", "召喚門", "Puerta de invocación"],
+      note:["문 하나로 지각을 면한다. 트로트를 듣는다.", "One door saves him from being late. Listens to trot.", "ドアひとつで遅刻を免れる。トロットを聴く。", "靠一扇门躲过迟到。爱听韩国演歌。", "靠一扇門躲過遲到。愛聽韓國演歌。", "Una puerta le libra de llegar tarde. Escucha trot."], img:"https://i.ibb.co/h567SKM/8.png" },
+    { name:["채이레", "Chae Ire", "チェ・イレ", "蔡伊礼", "蔡伊禮", "Chae Ire"], rank:["중3 · 1반 · 학생회 회계", "Middle 3 · Class 1 · Student Council Treasurer", "中3・1組・生徒会会計", "初三 · 1班 · 学生会会计", "初三 · 1班 · 學生會會計", "Sec. 3.º · Grupo 1 · tesorera del consejo estudiantil"], sex:"f", age:"15", grade:"S", height:172, bday:"09-09",
+      tags:[["무뚝뚝", "Blunt", "無愛想", "冷淡", "冷淡", "Seca"],["똑 부러짐", "Sharp", "しっかり者", "精明干练", "精明幹練", "Resuelta"],["허당", "Clumsy", "ドジ", "迷糊", "迷糊", "Torpe"]], kind:["감지계", "Sensing", "感知系", "感知系", "感知系", "Detección"], ability:["감정", "Appraisal", "鑑定", "鉴定", "鑑定", "Tasación"],
+      note:["숫자 틀리는 걸 못 참는 전교 1등 후보.", "Can’t stand a wrong number. Top-of-the-school candidate.", "数字の間違いが許せない学年1位候補。", "见不得数字出错的全校第一候补。", "見不得數字出錯的全校第一候補。", "No soporta un número mal puesto. Candidata al primer puesto."], img:"https://i.ibb.co/Kz27dcGJ/9.png" },
+    { name:["사현서", "Sa Hyeonseo", "サ・ヒョンソ", "史贤书", "史賢書", "Sa Hyeonseo"], rank:["중3 · 2반", "Middle 3 · Class 2", "中3・2組", "初三 · 2班", "初三 · 2班", "Sec. 3.º · Grupo 2"], sex:"m", age:"15", grade:"S", height:185, bday:"04-01",
+      tags:[["냉정", "Cold", "冷静", "冷静", "冷靜", "Fría"],["통제광", "Control freak", "仕切り屋", "控制欲强", "控制慾強", "Controladora"],["정리 강박", "Neat freak", "整理魔", "整理强迫", "整理強迫", "Obsesiva del orden"]], kind:["조작계", "Manipulation", "操作系", "操作系", "操作系", "Manipulación"], ability:["플라즈마", "Plasma", "プラズマ", "等离子", "等離子", "Plasma"],
+      note:["각 잡힌 교복에 차가운 말. 쌍둥이 동생을 과보호한다.", "A crisp uniform and cold words. Overprotects her twin.", "きっちりした制服に冷たい言葉。双子の弟を過保護にする。", "制服笔挺，说话冰冷。过度保护双胞胎弟弟。", "制服筆挺，說話冰冷。過度保護雙胞胎弟弟。", "Uniforme impecable y palabras frías. Sobreprotege a su gemelo."], img:"https://i.ibb.co/cKtMMhGh/10.png" },
+    { name:["사현우", "Sa Hyeonu", "サ・ヒョンウ", "史贤宇", "史賢宇", "Sa Hyeonu"], rank:["중3 · 3반", "Middle 3 · Class 3", "中3・3組", "初三 · 3班", "初三 · 3班", "Sec. 3.º · Grupo 3"], sex:"m", age:"15", grade:"S", height:185, bday:"04-02",
+      tags:[["조용함", "Quiet", "物静か", "安静", "安靜", "Callado"],["내성적", "Introverted", "内向的", "内向", "內向", "Introvertido"],["접촉 회피", "Avoids touch", "接触回避", "回避接触", "迴避接觸", "Evita el contacto"]], kind:["조작계", "Manipulation", "操作系", "操作系", "操作系", "Manipulación"], ability:["절대영도", "Absolute Zero", "絶対零度", "绝对零度", "絕對零度", "Cero absoluto"],
+      note:["말끝을 흐리는 쌍둥이 동생. 얼굴엔 늘 반창고.", "The younger twin who trails off mid-sentence. Always has a bandage on his face.", "語尾を濁す双子の弟。顔にはいつも絆創膏。", "说话总含糊收尾的双胞胎弟弟。脸上总贴着创可贴。", "說話總含糊收尾的雙胞胎弟弟。臉上總貼著OK繃。", "El gemelo menor que deja las frases a medias. Siempre con una tirita en la cara."], img:"https://i.ibb.co/HDCK0M7R/11.png" },
+    { name:["주연호", "Joo Yeonho", "チュ・ヨノ", "周延浩", "周延浩", "Joo Yeonho"], rank:["중3 · 2반", "Middle 3 · Class 2", "中3・2組", "初三 · 2班", "初三 · 2班", "Sec. 3.º · Grupo 2"], sex:"m", age:"15", grade:"—", height:184, bday:"12-01",
+      tags:[["시니컬", "Cynical", "シニカル", "冷嘲热讽", "冷嘲熱諷", "Cínico"],["무표정", "Poker face", "無表情", "面无表情", "面無表情", "Inexpresivo"],["관찰자", "Observer", "観察者", "旁观者", "旁觀者", "Observador"]], kind:["특기생", "Talent Scholar", "特待生", "特长生", "特長生", "Becado por talento"], ability:["체스", "Chess", "チェス", "国际象棋", "西洋棋", "Ajedrez"],
+      note:["거짓말을 귀신같이 알아채는 체스 우승자.", "A chess champion who spots lies uncannily.", "嘘を見抜く勘が鋭いチェス優勝者。", "对谎言嗅觉灵敏的国际象棋冠军。", "對謊言嗅覺靈敏的西洋棋冠軍。", "Campeón de ajedrez que detecta las mentiras al instante."], img:"https://i.ibb.co/nsCtFsR9/12.png" },
+    { name:["해원영", "Hae Wonyeong", "ヘ・ウォニョン", "海元英", "海元英", "Hae Wonyeong"], rank:["중3 · 1반", "Middle 3 · Class 1", "中3・1組", "初三 · 1班", "初三 · 1班", "Sec. 3.º · Grupo 1"], sex:"f", age:"15", grade:"—", height:165, bday:"05-12",
+      tags:[["밝음", "Bright", "明るい", "开朗", "開朗", "Alegre"],["노력파", "Hard worker", "努力家", "努力派", "努力派", "Trabajadora"],["고집", "Stubborn", "頑固", "固执", "固執", "Terca"]], kind:["특기생", "Talent Scholar", "特待生", "特长生", "特長生", "Becado por talento"], ability:["응급 처치", "First Aid", "応急処置", "急救", "急救", "Primeros auxilios"],
+      note:["허리에 구급 파우치. 각성시켜 달라고 매일 조른다.", "First-aid pouch on her hip. Begs every day to be awakened.", "腰に救急ポーチ。覚醒させてと毎日せがむ。", "腰上挂着急救包。天天缠着人让自己觉醒。", "腰上掛著急救包。天天纏著人讓自己覺醒。", "Botiquín en la cadera. Pide cada día que la hagan despertar."], img:"https://i.ibb.co/TM2QDGpN/13.png" },
+    { name:["제태하", "Je Taeha", "ジェ・テハ", "诸泰夏", "諸泰夏", "Je Taeha"], rank:["중3 · 3반", "Middle 3 · Class 3", "中3・3組", "初三 · 3班", "初三 · 3班", "Sec. 3.º · Grupo 3"], sex:"m", age:"15", grade:"S", height:163, bday:"06-15",
+      tags:[["과격함", "Hot-headed", "荒っぽい", "暴躁", "暴躁", "Impulsivo"],["제멋대로", "Willful", "自分勝手", "我行我素", "我行我素", "A su aire"],["칭찬에 약함", "Weak to praise", "褒め言葉に弱い", "经不起夸", "經不起誇", "Débil a los elogios"]], kind:["조작계", "Manipulation", "操作系", "操作系", "操作系", "Manipulación"], ability:["낙뢰", "Lightning Strike", "落雷", "落雷", "落雷", "Rayo"],
+      note:["기분이 나쁘면 형광등이 깜빡인다.", "When he’s in a bad mood, the fluorescent lights flicker.", "機嫌が悪いと蛍光灯がちらつく。", "心情一差，日光灯就闪个不停。", "心情一差，日光燈就閃個不停。", "Cuando está de mal humor, los fluorescentes parpadean."], img:"https://i.ibb.co/kgvHFt17/14.png" },
   ]},
-  { no:"05", en:"", color:"#29ABE2", label:["중등부 2학년"], people:[
-    { name:["백해든"], rank:["중2 · 1반"], sex:"m", age:"14", grade:"S", height:188, bday:"11-03",
-      tags:[["과묵"],["현실주의"],["기계치"]], kind:["조작계"], ability:["전자기 조작"],
-      note:["전기를 다루는 기계치. 예쁜 돌멩이를 모은다."], img:"" },
-    { name:["도의현"], rank:["중2 · 1반 · 선도부"], sex:"m", age:"14", grade:"S", height:188, bday:"06-13",
-      tags:[["성실"],["울보"],["작곡"]], kind:["특이계"], ability:["염동력"],
-      note:["어설프고 성실한 선도부. 음악실에 자주 숨는다."], img:"" },
-    { name:["위새봄"], rank:["중2 · 1반 · 선도부"], sex:"f", age:"14", grade:"B", height:166, bday:"03-21",
-      tags:[["새침"],["부끄럼"],["저질 체력"]], kind:["정신계"], ability:["최면"],
-      note:["칭찬받으면 쑥스러워서 화낸다. 천둥과 벌레가 무섭다."], img:"" },
-    { name:["권파도"], rank:["중2 · 2반"], sex:"f", age:"14", grade:"B", height:170, bday:"10-30",
-      tags:[["무심"],["원칙"],["낯가림"]], kind:["조작계"], ability:["혈액 성형"],
-      note:["무뚝뚝한 경상도 사투리. 제 사람은 확실히 챙긴다."], img:"" },
-    { name:["하늘"], rank:["중2 · 2반"], sex:"m", age:"14", grade:"B", height:185, bday:"12-22",
-      tags:[["멍함"],["실리주의"],["잠꾸러기"]], kind:["감지계"], ability:["예지"],
-      note:["말하다가 까먹고 조용해진다. 기숙사에서 금붕어를 키운다."], img:"" },
-    { name:["천태율"], rank:["중2 · 3반"], sex:"m", age:"14", grade:"A", height:186, bday:"07-17",
-      tags:[["유들유들"],["농담"],["친화력"]], kind:["치유계"], ability:["상처 전이"],
-      note:["야구점퍼를 걸친 부산 출신. 하는 말의 반이 농담."], img:"" },
-    { name:["태사랑"], rank:["중2 · 3반"], sex:"f", age:"14", grade:"—", height:158, bday:"02-14",
-      tags:[["사교적"],["정보통"],["미식가"]], kind:["특기생"], ability:["토론"],
-      note:["교내 소문 정보통. 동생 자랑을 입에 달고 산다."], img:"" },
-    { name:["명유한"], rank:["중2 · 2반"], sex:"m", age:"14", grade:"A", height:176, bday:"03-14",
-      tags:[["잘 웃음"],["수줍음"],["살가움"]], kind:["특이계"], ability:["증폭"],
-      note:["실기 시간마다 여기저기 불려 다닌다. 리미터를 두 개 찬다."], img:"" },
+  { no:"05", en:"Middle School · Year 2", color:"#29ABE2", label:["중등부 2학년", "Middle School · Year 2", "中等部2年", "初中部二年级", "初中部二年級", "Secundaria · 2.º"], people:[
+    { name:["백해든", "Baek Haedeun", "ペク・ヘドゥン", "白海登", "白海登", "Baek Haedeun"], rank:["중2 · 1반", "Middle 2 · Class 1", "中2・1組", "初二 · 1班", "初二 · 1班", "Sec. 2.º · Grupo 1"], sex:"m", age:"14", grade:"S", height:188, bday:"11-03",
+      tags:[["과묵", "Reserved", "寡黙", "寡言", "寡言", "Reservado"],["현실주의", "Realist", "現実主義", "现实主义", "現實主義", "Realista"],["기계치", "Bad with machines", "機械音痴", "机械白痴", "機械白痴", "Negado con las máquinas"]], kind:["조작계", "Manipulation", "操作系", "操作系", "操作系", "Manipulación"], ability:["전자기 조작", "Electromagnetic Manipulation", "電磁気操作", "电磁操控", "電磁操控", "Manipulación electromagnética"],
+      note:["전기를 다루는 기계치. 예쁜 돌멩이를 모은다.", "Handles electricity, yet hopeless with machines. Collects pretty stones.", "電気を扱う機械音痴。きれいな石を集めている。", "会操控电却是个机械白痴。收集漂亮的石头。", "會操控電卻是個機械白痴。收集漂亮的石頭。", "Controla la electricidad pero es negado con las máquinas. Colecciona piedras bonitas."], img:"https://i.ibb.co/hxY00vzG/15.png" },
+    { name:["도의현", "Do Uihyeon", "ト・ウィヒョン", "都义贤", "都義賢", "Do Uihyeon"], rank:["중2 · 1반 · 선도부", "Middle 2 · Class 1 · Discipline Committee", "中2・1組・風紀委員", "初二 · 1班 · 纪律委员", "初二 · 1班 · 紀律委員", "Sec. 2.º · Grupo 1 · comité de disciplina"], sex:"m", age:"14", grade:"S", height:188, bday:"06-13",
+      tags:[["성실", "Diligent", "真面目", "认真", "認真", "Aplicado"],["울보", "Crybaby", "泣き虫", "爱哭鬼", "愛哭鬼", "Llorón"],["작곡", "Composing", "作曲", "作曲", "作曲", "Compone música"]], kind:["특이계", "Anomalous", "特異系", "特异系", "特異系", "Anómalo"], ability:["염동력", "Telekinesis", "念動力", "念动力", "念動力", "Telequinesis"],
+      note:["어설프고 성실한 선도부. 음악실에 자주 숨는다.", "A clumsy but earnest discipline member. Often hides in the music room.", "不器用で真面目な風紀委員。よく音楽室に隠れる。", "笨拙又认真的纪律委员。常躲进音乐室。", "笨拙又認真的紀律委員。常躲進音樂室。", "Del comité de disciplina, torpe pero aplicado. Suele esconderse en el aula de música."], img:"https://i.ibb.co/fVVwLM0P/16.png" },
+    { name:["위새봄", "Wi Saebom", "ウィ・セボム", "魏世春", "魏世春", "Wi Saebom"], rank:["중2 · 1반 · 선도부", "Middle 2 · Class 1 · Discipline Committee", "中2・1組・風紀委員", "初二 · 1班 · 纪律委员", "初二 · 1班 · 紀律委員", "Sec. 2.º · Grupo 1 · comité de disciplina"], sex:"f", age:"14", grade:"B", height:166, bday:"03-21",
+      tags:[["새침", "Prim", "つんとした", "傲娇", "傲嬌", "Remilgada"],["부끄럼", "Shy", "恥ずかしがり", "害羞", "害羞", "Tímida"],["저질 체력", "Low stamina", "体力なし", "体力差", "體力差", "Poca resistencia"]], kind:["정신계", "Mental", "精神系", "精神系", "精神系", "Mental"], ability:["최면", "Hypnosis", "催眠", "催眠", "催眠", "Hipnosis"],
+      note:["칭찬받으면 쑥스러워서 화낸다. 천둥과 벌레가 무섭다.", "Gets embarrassed and angry when praised. Afraid of thunder and bugs.", "褒められると照れて怒る。雷と虫が怖い。", "被夸就害羞得发火。怕打雷和虫子。", "被誇就害羞得發火。怕打雷和蟲子。", "Si la elogian, se avergüenza y se enfada. Le dan miedo los truenos y los bichos."], img:"https://i.ibb.co/Qv0pLH8P/17.png" },
+    { name:["권파도", "Gwon Pado", "クォン・パド", "权波涛", "權波濤", "Gwon Pado"], rank:["중2 · 2반", "Middle 2 · Class 2", "中2・2組", "初二 · 2班", "初二 · 2班", "Sec. 2.º · Grupo 2"], sex:"f", age:"14", grade:"B", height:170, bday:"10-30",
+      tags:[["무심", "Indifferent", "無関心", "冷漠", "冷漠", "Indiferente"],["원칙", "Principled", "原則", "讲原则", "講原則", "De principios"],["낯가림", "Shy with strangers", "人見知り", "怕生", "怕生", "Recelosa con extraños"]], kind:["조작계", "Manipulation", "操作系", "操作系", "操作系", "Manipulación"], ability:["혈액 성형", "Blood Shaping", "血液成形", "血液塑形", "血液塑形", "Moldeado de sangre"],
+      note:["무뚝뚝한 경상도 사투리. 제 사람은 확실히 챙긴다.", "Blunt Gyeongsang dialect. Always looks out for her own people.", "ぶっきらぼうな慶尚道訛り。身内はしっかり守る。", "说话直的庆尚道方言。对自己人照顾到底。", "說話直的慶尚道方言。對自己人照顧到底。", "Habla seca con acento de Gyeongsang. Cuida de los suyos sin falta."], img:"https://i.ibb.co/PZbPL6Vm/18.png" },
+    { name:["하늘", "Ha Neul", "ハ・ヌル", "河昊", "河昊", "Ha Neul"], rank:["중2 · 2반", "Middle 2 · Class 2", "中2・2組", "初二 · 2班", "初二 · 2班", "Sec. 2.º · Grupo 2"], sex:"m", age:"14", grade:"B", height:185, bday:"12-22",
+      tags:[["멍함", "Spacey", "ぼんやり", "发呆", "發呆", "Despistado"],["실리주의", "Pragmatic", "実利主義", "实用主义", "實用主義", "Práctico"],["잠꾸러기", "Sleepyhead", "寝坊助", "瞌睡虫", "瞌睡蟲", "Dormilón"]], kind:["감지계", "Sensing", "感知系", "感知系", "感知系", "Detección"], ability:["예지", "Precognition", "予知", "预知", "預知", "Precognición"],
+      note:["말하다가 까먹고 조용해진다. 기숙사에서 금붕어를 키운다.", "Forgets mid-sentence and goes quiet. Keeps a goldfish in the dorm.", "話の途中で忘れて黙る。寮で金魚を飼っている。", "说着说着就忘了，安静下来。在宿舍养金鱼。", "說著說著就忘了，安靜下來。在宿舍養金魚。", "Olvida lo que decía y se queda callado. Tiene un pez dorado en el dormitorio."], img:"https://i.ibb.co/gFHWm6Zv/19.png" },
+    { name:["천태율", "Cheon Taeyul", "チョン・テユル", "千泰律", "千泰律", "Cheon Taeyul"], rank:["중2 · 3반", "Middle 2 · Class 3", "中2・3組", "初二 · 3班", "初二 · 3班", "Sec. 2.º · Grupo 3"], sex:"m", age:"14", grade:"A", height:186, bday:"07-17",
+      tags:[["유들유들", "Smooth", "人当たりがいい", "圆滑", "圓滑", "Desenvuelto"],["농담", "Jokes", "冗談", "爱开玩笑", "愛開玩笑", "Bromas"],["친화력", "Friendly", "人懐っこい", "自来熟", "自來熟", "Sociable"]], kind:["치유계", "Healing", "治癒系", "治愈系", "治癒系", "Curación"], ability:["상처 전이", "Wound Transfer", "傷転移", "伤口转移", "傷口轉移", "Transferencia de heridas"],
+      note:["야구점퍼를 걸친 부산 출신. 하는 말의 반이 농담.", "A Busan native in a baseball jacket. Half of what he says is a joke.", "スタジャンを羽織った釜山出身。言うことの半分は冗談。", "披着棒球外套的釜山人。说的话一半是玩笑。", "披著棒球外套的釜山人。說的話一半是玩笑。", "De Busan, con chaqueta de béisbol. La mitad de lo que dice es broma."], img:"https://i.ibb.co/Lh9TqY0d/20.png" },
+    { name:["태사랑", "Tae Sarang", "テ・サラン", "太思朗", "太思朗", "Tae Sarang"], rank:["중2 · 3반", "Middle 2 · Class 3", "中2・3組", "初二 · 3班", "初二 · 3班", "Sec. 2.º · Grupo 3"], sex:"f", age:"14", grade:"—", height:158, bday:"02-14",
+      tags:[["사교적", "Sociable", "社交的", "社交达人", "社交達人", "Sociable"],["정보통", "In the know", "情報通", "消息灵通", "消息靈通", "Bien informada"],["미식가", "Foodie", "グルメ", "美食家", "美食家", "Gourmet"]], kind:["특기생", "Talent Scholar", "特待生", "特长生", "特長生", "Becado por talento"], ability:["토론", "Debate", "ディベート", "辩论", "辯論", "Debate"],
+      note:["교내 소문 정보통. 동생 자랑을 입에 달고 산다.", "The school’s rumor hub. Never stops bragging about her little brother.", "校内の噂の情報通。弟自慢が口癖。", "校园八卦情报通。弟弟的好话挂在嘴边。", "校園八卦情報通。弟弟的好話掛在嘴邊。", "La red de rumores del colegio. No para de presumir de su hermano."], img:"https://i.ibb.co/m5TpzR4C/21.png" },
+    { name:["명유한", "Myeong Yuhan", "ミョン・ユハン", "明幽寒", "明幽寒", "Myeong Yuhan"], rank:["중2 · 2반", "Middle 2 · Class 2", "中2・2組", "初二 · 2班", "初二 · 2班", "Sec. 2.º · Grupo 2"], sex:"m", age:"14", grade:"A", height:176, bday:"03-14",
+      tags:[["잘 웃음", "Smiles a lot", "よく笑う", "爱笑", "愛笑", "Sonríe mucho"],["수줍음", "Bashful", "はにかみ屋", "腼腆", "靦腆", "Vergonzoso"],["살가움", "Affectionate", "人懐っこい", "贴心", "貼心", "Cariñoso"]], kind:["특이계", "Anomalous", "特異系", "特异系", "特異系", "Anómalo"], ability:["증폭", "Amplification", "増幅", "增幅", "增幅", "Amplificación"],
+      note:["실기 시간마다 여기저기 불려 다닌다. 리미터를 두 개 찬다.", "Gets called all over in every practical class. Wears two limiters.", "実技のたびにあちこち呼ばれる。リミッターを二つ着けている。", "每节实技课都被叫来叫去。戴着两个限制器。", "每節實技課都被叫來叫去。戴著兩個限制器。", "Le llaman de un lado a otro en cada práctica. Lleva dos limitadores."], img:"https://i.ibb.co/JR89jr7s/22.png" },
   ]},
-  { no:"06", en:"", color:"#7ED321", label:["중등부 1학년"], people:[
-    { name:["편도아"], rank:["중1 · 1반"], sex:"f", age:"13", grade:"A", height:159, bday:"04-23",
-      tags:[["과묵"],["침착"],["허술"]], kind:["특이계"], ability:["결계"],
-      note:["과묵하고 침착한데 의외로 허술하다."], img:"" },
-    { name:["남라온"], rank:["중1 · 2반"], sex:"f", age:"13", grade:"—", height:163, bday:"05-05",
-      tags:[["명랑"],["대담"],["정면돌파"]], kind:["특기생"], ability:["드론"],
-      note:["직접 만든 드론을 몰고 다닌다."], img:"" },
-    { name:["서혜준"], rank:["중1 · 1반"], sex:"m", age:"13", grade:"S", height:186, bday:"08-08",
-      tags:[["다혈질"],["충동적"],["대식가"]], kind:["조작계"], ability:["기폭"],
-      note:["과학실 연기 경보 단골."], img:"" },
-    { name:["단우주"], rank:["중1 · 2반"], sex:"m", age:"13", grade:"C", height:179, bday:"01-19",
-      tags:[["괴짜"],["집돌이"],["단것"]], kind:["감지계"], ability:["절대 기억력"],
-      note:["도서관 붙박이 천재. 괴담 기록을 전부 외운다."], img:"" },
-    { name:["편유월"], rank:["중1 · 2반"], sex:"f", age:"13", grade:"S", height:154, bday:"10-31",
-      tags:[["느긋함"],["실험광"],["네일아트"]], kind:["조작계"], ability:["맹독"],
-      note:["맛이 이상한 쿠키를 구워 나눠 준다."], img:"" },
+  { no:"06", en:"Middle School · Year 1", color:"#7ED321", label:["중등부 1학년", "Middle School · Year 1", "中等部1年", "初中部一年级", "初中部一年級", "Secundaria · 1.º"], people:[
+    { name:["편도아", "Pyeon Doa", "ピョン・ドア", "片道雅", "片道雅", "Pyeon Doa"], rank:["중1 · 1반", "Middle 1 · Class 1", "中1・1組", "初一 · 1班", "初一 · 1班", "Sec. 1.º · Grupo 1"], sex:"f", age:"13", grade:"A", height:159, bday:"04-23",
+      tags:[["과묵", "Reserved", "寡黙", "寡言", "寡言", "Reservada"],["침착", "Calm", "落ち着き", "沉着", "沉著", "Serena"],["허술", "Careless", "抜けている", "粗心", "粗心", "Despistada"]], kind:["특이계", "Anomalous", "特異系", "特异系", "特異系", "Anómalo"], ability:["결계", "Barrier", "結界", "结界", "結界", "Barrera"],
+      note:["과묵하고 침착한데 의외로 허술하다.", "Quiet and composed, but surprisingly careless.", "寡黙で落ち着いているが、意外と抜けている。", "寡言沉着，却意外地粗心。", "寡言沉著，卻意外地粗心。", "Callada y serena, pero sorprendentemente despistada."], img:"https://i.ibb.co/nqzWh9wG/23.png" },
+    { name:["남라온", "Nam Raon", "ナム・ラオン", "南罗温", "南羅溫", "Nam Raon"], rank:["중1 · 2반", "Middle 1 · Class 2", "中1・2組", "初一 · 2班", "初一 · 2班", "Sec. 1.º · Grupo 2"], sex:"f", age:"13", grade:"—", height:163, bday:"05-05",
+      tags:[["명랑", "Cheerful", "明朗", "开朗", "開朗", "Alegre"],["대담", "Bold", "大胆", "大胆", "大膽", "Atrevida"],["정면돌파", "Head-on", "正面突破", "正面突破", "正面突破", "De frente"]], kind:["특기생", "Talent Scholar", "特待生", "特长生", "特長生", "Becado por talento"], ability:["드론", "Drones", "ドローン", "无人机", "無人機", "Drones"],
+      note:["직접 만든 드론을 몰고 다닌다.", "Flies drones she built herself.", "自作のドローンを飛ばして回る。", "操控着自己做的无人机到处跑。", "操控著自己做的無人機到處跑。", "Vuela por todas partes drones que ella misma construyó."], img:"https://i.ibb.co/svFhPGLw/24.png" },
+    { name:["서혜준", "Seo Hyejun", "ソ・ヘジュン", "徐惠俊", "徐惠俊", "Seo Hyejun"], rank:["중1 · 1반", "Middle 1 · Class 1", "中1・1組", "初一 · 1班", "初一 · 1班", "Sec. 1.º · Grupo 1"], sex:"m", age:"13", grade:"S", height:186, bday:"08-08",
+      tags:[["다혈질", "Short-tempered", "短気", "暴脾气", "暴脾氣", "Colérico"],["충동적", "Impulsive", "衝動的", "冲动", "衝動", "Impulsivo"],["대식가", "Big eater", "大食い", "大胃王", "大胃王", "Glotón"]], kind:["조작계", "Manipulation", "操作系", "操作系", "操作系", "Manipulación"], ability:["기폭", "Detonation", "起爆", "起爆", "起爆", "Detonación"],
+      note:["과학실 연기 경보 단골.", "A regular cause of the science-room smoke alarm.", "理科室の煙報知器の常連。", "理科教室烟雾警报的常客。", "理科教室煙霧警報的常客。", "Causa habitual de la alarma de humo del laboratorio."], img:"https://i.ibb.co/FqbxfM4R/25.png" },
+    { name:["단우주", "Dan Uju", "タン・ウジュ", "段宇宙", "段宇宙", "Dan Uju"], rank:["중1 · 2반", "Middle 1 · Class 2", "中1・2組", "初一 · 2班", "初一 · 2班", "Sec. 1.º · Grupo 2"], sex:"m", age:"13", grade:"C", height:179, bday:"01-19",
+      tags:[["괴짜", "Oddball", "変わり者", "怪咖", "怪咖", "Excéntrico"],["집돌이", "Homebody", "インドア派", "宅男", "宅男", "Casero"],["단것", "Sweets", "甘いもの", "甜食", "甜食", "Dulces"]], kind:["감지계", "Sensing", "感知系", "感知系", "感知系", "Detección"], ability:["절대 기억력", "Perfect Memory", "完全記憶", "绝对记忆", "絕對記憶", "Memoria absoluta"],
+      note:["도서관 붙박이 천재. 괴담 기록을 전부 외운다.", "A genius glued to the library. Has memorized every ghost-story record.", "図書館に住みついた天才。怪談の記録をすべて暗記している。", "长在图书馆里的天才。背下了所有怪谈记录。", "長在圖書館裡的天才。背下了所有怪談紀錄。", "Un genio pegado a la biblioteca. Se sabe de memoria todos los registros de fantasmas."], img:"https://i.ibb.co/15THxB0/26.png" },
+    { name:["편유월", "Pyeon Yuwol", "ピョン・ユウォル", "片柔月", "片柔月", "Pyeon Yuwol"], rank:["중1 · 2반", "Middle 1 · Class 2", "中1・2組", "初一 · 2班", "初一 · 2班", "Sec. 1.º · Grupo 2"], sex:"f", age:"13", grade:"S", height:154, bday:"10-31",
+      tags:[["느긋함", "Laid-back", "のんびり", "慢悠悠", "慢悠悠", "Tranquila"],["실험광", "Experiment nut", "実験マニア", "实验狂", "實驗狂", "Loca por experimentar"],["네일아트", "Nail art", "ネイルアート", "美甲", "美甲", "Uñas decoradas"]], kind:["조작계", "Manipulation", "操作系", "操作系", "操作系", "Manipulación"], ability:["맹독", "Deadly Poison", "猛毒", "剧毒", "劇毒", "Veneno letal"],
+      note:["맛이 이상한 쿠키를 구워 나눠 준다.", "Bakes oddly flavored cookies and hands them out.", "妙な味のクッキーを焼いて配る。", "烤味道古怪的饼干分给大家。", "烤味道古怪的餅乾分給大家。", "Hornea galletas de sabor extraño y las reparte."], img:"https://i.ibb.co/JwgmNnD3/27.png" },
   ]},
-  { no:"07", en:"", color:"#9AA0A8", label:["교직원"], people:[
-    { name:["남궁헌"], rank:["교장"], sex:"m", age:"43", grade:"S", height:183, bday:"01-01",
-      tags:[["노련함"],["속내를 감춤"],["홍차"]], kind:["특이계"], ability:["시간 열람"],
-      note:["교장실을 자주 비운다. 결정적인 말은 아낀다."], img:"" },
-    { name:["강서하"], rank:["교감"], sex:"f", age:"34", grade:"S", height:174, bday:"05-31",
-      tags:[["만성 피로"],["귀차니즘"],["블랙커피"]], kind:["강화계"], ability:["신체 극한 강화"],
-      note:["결재는 미루고 옥상으로 사라진다. 큰일은 혼자 끝낸다."], img:"" },
-    { name:["해원결"], rank:["보건교사"], sex:"m", age:"31", grade:"S", height:181, bday:"05-01",
-      tags:[["다정"],["침착"],["과보호"]], kind:["특이계"], ability:["연령 조작"],
-      note:["학생을 부모처럼 챙기는 보건실 주인."], img:"" },
-    { name:["류이준"], rank:["생활지도부장 · 사감"], sex:"m", age:"36", grade:"B", height:183, bday:"",
-      tags:[["원칙주의"],["과묵"],["꼼꼼함"]], kind:["정신계"], ability:["진정"],
-      note:["호루라기와 출석부. 통금과 점호를 지킨다."], img:"" },
-    { name:["오세린"], rank:["과학 · 이능 실습 교사"], sex:"f", age:"29", grade:"B", height:170, bday:"",
-      tags:[["털털함"],["무던함"],["담담함"]], kind:["감지계"], ability:["이능 흔적 감지"],
-      note:["몰래 쓴 이능을 색으로 잡아낸다."], img:"" },
+  { no:"07", en:"Staff", color:"#9AA0A8", label:["교직원", "Staff", "教職員", "教职员", "教職員", "Personal"], people:[
+    { name:["남궁헌", "Namgung Heon", "ナムグン・ホン", "南宫宪", "南宮憲", "Namgung Heon"], rank:["교장", "Principal", "校長", "校长", "校長", "Director"], sex:"m", age:"43", grade:"S", height:183, bday:"01-01",
+      tags:[["노련함", "Seasoned", "老練", "老练", "老練", "Curtido"],["속내를 감춤", "Hides his thoughts", "本心を隠す", "深藏不露", "深藏不露", "Oculta lo que piensa"],["홍차", "Black tea", "紅茶", "红茶", "紅茶", "Té negro"]], kind:["특이계", "Anomalous", "特異系", "特异系", "特異系", "Anómalo"], ability:["시간 열람", "Time Viewing", "時間閲覧", "时间阅览", "時間閱覽", "Visión Temporal"],
+      note:["교장실을 자주 비운다. 결정적인 말은 아낀다.", "Often away from the principal’s office. Holds back the words that matter.", "校長室を空けがち。決定的な言葉は口にしない。", "经常不在校长室。关键的话从不轻易说出口。", "經常不在校長室。關鍵的話從不輕易說出口。", "Suele faltar del despacho. Se guarda las palabras decisivas."], img:"https://i.ibb.co/QvmTXPYM/28.png" },
+    { name:["강서하", "Gang Seoha", "カン・ソハ", "姜瑞夏", "姜瑞夏", "Gang Seoha"], rank:["교감", "Vice-principal", "教頭", "副校长", "副校長", "Subdirectora"], sex:"f", age:"34", grade:"S", height:174, bday:"05-31",
+      tags:[["만성 피로", "Chronically tired", "慢性疲労", "长期疲劳", "長期疲勞", "Cansancio crónico"],["귀차니즘", "Can’t be bothered", "面倒くさがり", "怕麻烦", "怕麻煩", "Perezosa"],["블랙커피", "Black coffee", "ブラックコーヒー", "黑咖啡", "黑咖啡", "Café solo"]], kind:["강화계", "Enhancement", "強化系", "强化系", "強化系", "Refuerzo"], ability:["신체 극한 강화", "Extreme Body Enhancement", "身体極限強化", "身体极限强化", "身體極限強化", "Refuerzo Corporal Extremo"],
+      note:["결재는 미루고 옥상으로 사라진다. 큰일은 혼자 끝낸다.", "Puts off paperwork and vanishes to the rooftop. Handles the big things alone.", "決裁は後回しにして屋上へ消える。大事は一人で片づける。", "批文能拖就拖，人消失在天台。大事一个人搞定。", "批文能拖就拖，人消失在天台。大事一個人搞定。", "Aplaza el papeleo y desaparece en la azotea. Lo grave lo resuelve sola."], img:"https://i.ibb.co/7tsWJJhW/29.png" },
+    { name:["해원결", "Hae Wongyeol", "ヘ・ウォンギョル", "海元洁", "海元潔", "Hae Wongyeol"], rank:["보건교사", "School Nurse", "養護教諭", "校医", "校醫", "Enfermero"], sex:"m", age:"31", grade:"S", height:181, bday:"05-01",
+      tags:[["다정", "Kind", "優しい", "温柔", "溫柔", "Amable"],["침착", "Calm", "落ち着き", "沉着", "沉著", "Sereno"],["과보호", "Overprotective", "過保護", "过度保护", "過度保護", "Sobreprotector"]], kind:["특이계", "Anomalous", "特異系", "特异系", "特異系", "Anómalo"], ability:["연령 조작", "Age Manipulation", "年齢操作", "年龄操控", "年齡操控", "Manipulación de la edad"],
+      note:["학생을 부모처럼 챙기는 보건실 주인.", "Master of the nurse’s office who looks after students like a parent.", "生徒を親のように気にかける保健室の主。", "像父母一样照顾学生的医务室主人。", "像父母一樣照顧學生的醫務室主人。", "El dueño de la enfermería, que cuida de los alumnos como un padre."], img:"https://i.ibb.co/bg6zjr1w/30.png" },
+    { name:["류이준", "Ryu Ijun", "リュ・イジュン", "柳以俊", "柳以俊", "Ryu Ijun"], rank:["생활지도부장 · 사감", "Head of Student Life · Dorm Supervisor", "生活指導部長・寮監", "生活指导部长 · 宿管", "生活指導部長 · 宿管", "Jefe de Convivencia · Supervisor de residencia"], sex:"m", age:"36", grade:"B", height:183, bday:"",
+      tags:[["원칙주의", "By the book", "原則主義", "原则主义", "原則主義", "Estricto"],["과묵", "Reserved", "寡黙", "寡言", "寡言", "Reservado"],["꼼꼼함", "Meticulous", "几帳面", "一丝不苟", "一絲不苟", "Meticuloso"]], kind:["정신계", "Mental", "精神系", "精神系", "精神系", "Mental"], ability:["진정", "Calming", "鎮静", "镇静", "鎮靜", "Calma"],
+      note:["호루라기와 출석부. 통금과 점호를 지킨다.", "A whistle and an attendance book. Keeps curfew and roll call.", "ホイッスルと出席簿。門限と点呼を守らせる。", "哨子和点名册。守住门禁和点名。", "哨子和點名冊。守住門禁和點名。", "Silbato y lista de asistencia. Vela por el toque de queda y el pase de lista."], img:"https://i.ibb.co/8D0N5PdG/31.png" },
+    { name:["오세린", "Oh Serin", "オ・セリン", "吴世璘", "吳世璘", "Oh Serin"], rank:["과학 · 이능 실습 교사", "Science · Ability Lab Teacher", "理科・異能実習教師", "科学 · 异能实习教师", "科學 · 異能實習教師", "Profesora de Ciencias y Prácticas de Poderes"], sex:"f", age:"29", grade:"B", height:170, bday:"",
+      tags:[["털털함", "Easygoing", "さっぱり", "爽朗", "爽朗", "Campechana"],["무던함", "Unflappable", "おおらか", "随和", "隨和", "Tranquila"],["담담함", "Matter-of-fact", "淡々", "淡定", "淡定", "Imperturbable"]], kind:["감지계", "Sensing", "感知系", "感知系", "感知系", "Detección"], ability:["이능 흔적 감지", "Ability Trace Sensing", "異能痕跡感知", "异能痕迹感知", "異能痕跡感知", "Detección de rastros de poderes"],
+      note:["몰래 쓴 이능을 색으로 잡아낸다.", "Catches secretly used powers by their color.", "こっそり使った異能を色で見抜く。", "能凭颜色揪出偷偷用过的异能。", "能憑顏色揪出偷偷用過的異能。", "Descubre por su color los poderes usados a escondidas."], img:"https://i.ibb.co/hxXnhCT9/32.png" },
   ]},
 ];
 
 /* ───────── 화면 글자 ───────── */
 const LANGS = [
-  { k:"ko",   btn:"KO",     html:"ko" },
+  { k:"ko", btn:"KO", html:"ko" },
+  { k:"en", btn:"EN", html:"en" },
+  { k:"ja", btn:"日本語", html:"ja" },
+  { k:"hans", btn:"简体", html:"zh-Hans" },
+  { k:"hant", btn:"繁體", html:"zh-Hant" },
+  { k:"es", btn:"ES", html:"es" },
 ];
 const UI = {
   title:  ["명부","Personnel Records","人事記録","人事记录","人事記錄","Expedientes"],
@@ -286,6 +290,8 @@ const UI = {
   bday:   ["생일","Birthday","誕生日","生日","生日","Cumpleaños"],
   soon:   ["업데이트 예정","Coming soon","近日追加","即将更新","即將更新","Próximamente"],
   close:  ["닫기","Close","閉じる","关闭","關閉","Cerrar"],
+  school: ["국립 청람이능학교","Cheongram National Esper School","国立青嵐異能学校","国立青岚异能学校","國立青嵐異能學校","Escuela Nacional de Espers Cheongram"],
+  count:  [n=>"학생 · 교직원 "+n+"명",n=>n+" students · staff",n=>"生徒・教職員 "+n+"名",n=>"学生 · 教职员 "+n+"名",n=>"學生 · 教職員 "+n+"名",n=>n+" alumnos · personal"],
 };
 const SEX = { m:["남","M","男","男","男","H"], f:["여","F","女","女","女","M"] };
 function fmtGrade(g, li){
@@ -330,10 +336,11 @@ function rows(p, withGrade){
 }
 function chrome(){
   document.documentElement.lang = LANGS[li].html;
-  document.title = pick(UI.title) + ' · 국립 청람이능학교';
+  document.title = pick(UI.title) + ' · ' + pick(UI.school);
+  $('.bn').textContent = pick(UI.school);
   $('#ttl').textContent = pick(UI.title);
   const soonN = DEPTS.reduce((n,d)=>n+d.people.filter(p=>p.soon).length,0);
-  $('#cnt').textContent = '학생 · 교직원 ' + (total-soonN) + '명';
+  $('#cnt').textContent = pick(UI.count)(total-soonN);
   $('#q').placeholder = pick(UI.search);
   $('#empty').textContent = pick(UI.empty);
   $('#langs').innerHTML = LANGS.map((l,i)=>`<button class="${i===li?'on':''}" data-i="${i}" lang="${l.html}">${l.btn}</button>`).join('');
