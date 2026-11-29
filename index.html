@@ -129,7 +129,7 @@ html:lang(ja) body,html:lang(zh-Hans) body,html:lang(zh-Hant) body{font-family:i
 .band .bn{flex:1;white-space:nowrap}
 .band .be{font-size:9px;letter-spacing:.08em;opacity:.7;text-align:right}
 .hero h1 i{color:var(--red)}
-.ph .gr{left:12px;bottom:8px;background:none;padding:0;border-radius:0;font-family:inherit;font-size:36px;font-weight:900;letter-spacing:-.02em;line-height:1;color:#f8f4ea;text-shadow:0 1px 8px rgba(42,53,80,.6)}
+.nm b.gl{color:var(--c);margin-right:-2px}
 </style>
 </head>
 <body>
@@ -363,8 +363,8 @@ function render(){
       <div class="dept-h"><span class="no">${d.no}</span><h2>${esc(pick(d.label))}</h2><span class="ko">${sub}</span><span class="n">${ps.length} / ${d.people.length}</span></div>
       <div class="grid">${ps.map(({p,i})=>`
         <button class="card${p.soon?' is-soon':''}" data-d="${d.no}" data-i="${i}">
-          <div class="ph${p.img?'':' noimg'}" style="${p.img?`background-image:url('${esc(p.img)}')`:''}">${p.grade!=='—'?`<span class="gr">${p.grade}</span>`:''}${p.soon?`<span class="soon">${pick(UI.soon)}</span>`:''}</div>
-          <div class="bd"><div class="nm"><b>${esc(pick(p.name))}</b><span>${info(p)}</span></div><div class="rk">${esc(pick(p.rank))}</div>${rows(p,false)}</div>
+          <div class="ph${p.img?'':' noimg'}" style="${p.img?`background-image:url('${esc(p.img)}')`:''}">${p.soon?`<span class="soon">${pick(UI.soon)}</span>`:''}</div>
+          <div class="bd"><div class="nm">${p.grade!=='—'?`<b class="gl">${p.grade}</b>`:''}<b>${esc(pick(p.name))}</b><span>${info(p)}</span></div><div class="rk">${esc(pick(p.rank))}</div>${rows(p,false)}</div>
         </button>`).join('')}</div></section>`;
   }).join('');
   $('#empty').style.display = shown ? 'none' : 'block';
