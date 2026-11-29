@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>명부 · 국립 청람이능학교</title>
+<meta name="description" content="국립 청람이능학교 학생 · 교직원 명부">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#f8f4ea; --panel:#efe8d8; --panel2:#e6dcc8; --line:#e3dac7;
+  --ink:#4d5366; --head:#2a3550; --mut:#958e80; --dim:#bdb4a3; --red:#c8553d;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* header */
+.top{display:flex;justify-content:space-between;padding:22px 0 0;font-family:var(--mono);font-size:10px;letter-spacing:2.5px;color:var(--mut)}
+.hero{padding:34px 0 8px}
+.hero h1{margin:0;font-size:clamp(34px,7vw,56px);font-weight:900;line-height:1;color:var(--head);letter-spacing:-1px}
+.hero h1 i{font-style:normal;color:var(--red)}
+.hero .sub{font-family:var(--mono);font-size:10px;letter-spacing:4px;color:var(--red);margin-top:12px}
+
+/* toolbar */
+.bar{position:sticky;top:0;z-index:5;background:rgba(248,244,234,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:14px 0 12px;margin-top:18px;border-bottom:1px solid var(--line)}
+.bar-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;border:1px solid var(--line);background:var(--panel);color:var(--mut);font:inherit;font-size:12px;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s,background .15s}
+.chip:hover{color:var(--ink)}
+.chip b{font-family:var(--mono);font-weight:400;font-size:10px;margin-right:5px;color:var(--c,var(--dim))}
+.chip.on{color:var(--head);border-color:var(--c,var(--mut));background:var(--panel2)}
+.search{flex:0 1 220px;min-width:150px;position:relative}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:12.5px;padding:7px 12px 7px 30px;border-radius:999px;outline:none}
+.search input:focus{border-color:var(--mut)}
+.search input::placeholder{color:var(--dim)}
+.search svg{position:absolute;left:11px;top:50%;margin-top:-6px;width:12px;height:12px;stroke:var(--dim)}
+
+/* sections */
+.dept{padding:34px 0 4px;scroll-margin-top:70px}
+.dept-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.dept-h .no{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--c)}
+.dept-h h2{margin:0;font-size:24px;font-weight:900;line-height:1;color:var(--head);letter-spacing:-.3px}
+.dept-h .ko{font-size:12px;color:var(--mut)}
+.dept-h .n{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px}
+
+/* card */
+.card{background:var(--panel);border-radius:16px;overflow:hidden;cursor:pointer;border:1px solid transparent;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;padding:0}
+.card:hover{border-color:var(--line);transform:translateY(-2px)}
+.card:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.ph{aspect-ratio:3/4;background:#e6dcc8 center center/contain no-repeat;position:relative}
+.ph .gr{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--bg);background:var(--c);border-radius:5px;padding:2px 7px;font-weight:700}
+.bd{padding:11px 13px 13px}
+.nm{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.nm b{font-size:15px;font-weight:800;color:var(--head)}
+.nm span{font-size:10.5px;color:var(--mut)}
+.rk{font-size:11px;color:var(--c);margin-top:1px}
+.rows{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.85}
+.rows div{display:flex;gap:8px}
+.rows em{font-style:normal;color:var(--mut);flex:0 0 28px}
+
+.empty{display:none;text-align:center;color:var(--dim);font-size:13px;padding:60px 0}
+.foot{margin-top:50px;padding:18px 0 26px;border-top:1px solid var(--line);text-align:center;font-family:var(--mono);font-size:9.5px;letter-spacing:1.5px;color:var(--dim)}
+
+/* detail */
+.dlg{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(42,53,80,.5)}
+.dlg.on{display:flex}
+.box{width:min(640px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--panel);border-radius:20px;display:flex;flex-wrap:wrap;position:relative;border:1px solid var(--line)}
+.box .big{flex:1 1 240px;aspect-ratio:3/4;max-height:calc(100vh - 80px);background:#e6dcc8;position:relative;overflow:hidden}
+.box .big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;color:transparent}
+.box .info{flex:1 1 260px;padding:24px 24px 26px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.box .dp{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--c);padding-right:34px}
+.box h3{margin:8px 0 2px;font-size:26px;font-weight:900;color:var(--head);line-height:1.15}
+.box .meta{font-size:12px;color:var(--mut)}
+.box .rk2{display:inline-block;margin-top:12px;font-size:11px;font-weight:700;color:var(--bg);background:var(--c);border-radius:5px;padding:2px 8px}
+.box .rows{font-size:13px;margin-top:16px;padding-top:12px;align-self:stretch}
+.box .rows em{flex-basis:34px}
+.x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(248,244,234,.85);color:var(--ink);font-size:18px;line-height:32px;cursor:pointer}
+.langs{display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;flex-wrap:wrap}
+.langs button{border:0;background:none;color:var(--mut);font:inherit;font-size:11px;padding:4px 9px;border-radius:999px;cursor:pointer;letter-spacing:0}
+.langs button:hover{color:var(--ink)}
+.langs button.on{background:var(--panel2);color:var(--head)}
+.top{align-items:center;flex-wrap:wrap;gap:10px}
+.rows{display:grid;grid-template-columns:auto 1fr;column-gap:10px}
+.rows div{display:contents}
+:lang(ja) body,html:lang(ja){font-family:Pretendard,'Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans JP',sans-serif}
+html:lang(zh-Hans){font-family:Pretendard,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif}
+html:lang(zh-Hant){font-family:Pretendard,'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif}
+html:lang(ja) body,html:lang(zh-Hans) body,html:lang(zh-Hant) body{font-family:inherit}
+.box .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);align-self:stretch}
+.box .tags span{font-size:11.5px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.box .tags span::before{content:"#";color:var(--c);margin-right:3px}
+.noimg::after{content:"NO IMAGE";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--dim)}
+.ph .soon{position:absolute;right:10px;top:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:1px;color:var(--ink);background:rgba(248,244,234,.85);border:1px dashed var(--c);border-radius:5px;padding:3px 7px}
+.card.is-soon .ph{filter:grayscale(.45) brightness(.85)}
+.box .rkrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.box .rkrow .rk2{margin-top:0}
+.box .soon2{display:inline-block;font-size:11px;color:var(--ink);border:1px dashed var(--c);border-radius:5px;padding:1px 8px}
+@media (max-width:520px){
+  .wrap{padding:0 14px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .bd{padding:9px 10px 11px}
+  .nm b{font-size:14px}
+  .rows{font-size:11px}
+  .search{flex:1 1 100%}
+  .box .big{flex-basis:100%;aspect-ratio:auto;height:50vh;max-height:420px}
+  .box .info{padding:18px 20px 22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* 청람: 학년 색은 띠로만 */
+.langs{display:none}
+.card{border-top:5px solid var(--c)}
+.card:hover{border-color:var(--line);border-top-color:var(--c)}
+.ph .gr{color:var(--head);background:var(--bg)}
+.rk,.dept-h .no,.box .dp{color:var(--mut)}
+.dept-h h2{font-size:20px;padding-left:10px;border-left:5px solid var(--c)}
+.chip b{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--dim));font-size:0;vertical-align:middle}
+.box{border-top:6px solid var(--c)}
+.box .rk2{color:var(--head);background:var(--panel2)}
+.box .tags span::before{color:var(--red)}
+.box .note{align-self:stretch;margin:14px 0 0;font-size:13px;line-height:1.7;color:var(--ink);word-break:keep-all}
+.hero .sub{color:var(--red)}
+.band{background:var(--head);color:var(--bg)}
+.band-in{display:flex;align-items:center;gap:6px;padding-top:10px;padding-bottom:10px;font-size:12px}
+.band .seal{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;padding-bottom:2px}
+.band .bn{flex:1;white-space:nowrap}
+.band .be{font-size:9px;letter-spacing:.08em;opacity:.7;text-align:right}
+.hero h1 i{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap band-in"><span class="seal">淸</span><span class="bn">국립 청람이능학교</span><span class="be">CHEONGRAM NATIONAL ESPER SCHOOL</span><div class="langs" id="langs"></div></div></div>
+<div class="wrap">
+  <div class="hero">
+    <h1><span id="ttl">명부</span><i>.</i></h1>
+    <div class="sub" id="cnt">학생 · 교직원</div>
+  </div>
+</div>
+<div class="bar"><div class="wrap bar-in">
+  <div class="chips" id="chips"></div>
+  <label class="search"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.5"><circle cx="5" cy="5" r="4"/><path d="M8 8l3 3"/></svg><input id="q" type="search" placeholder=""></label>
+</div></div>
+<main class="wrap" id="list"></main>
+<div class="wrap"><div class="empty" id="empty"></div>
+<div class="foot">국립 청람이능학교 · @NN.zip</div></div>
+
+<div class="dlg" id="dlg"><div class="box" id="box"></div></div>
+
+<script>
+/* ───────── 명부 데이터 ─────────
+   사람 추가·수정: 학년 묶음의 people:[ ] 안 { … } 덩어리를 고치면 돼요.
+   sex: "m" 남 / "f" 여 · grade: "S" "A" "B" "C" 또는 "—"(특기생)
+   bday: "월-일" 예 "03-06", 모르면 "" · img: 증명사진 주소, 비워 두면 NO IMAGE
+   번역을 넣을 땐 [ ] 안에 [한국어, English, 日本語, 简体, 繁體, Español] 순서로 늘리고 LANGS에 언어를 더해요. */
+
+const DEPTS = [
+  { no:"01", en:"", color:"#1F3A8A", label:["고등부 3학년"], people:[
+    { name:["사공묵"], rank:["고3 · 1반"], sex:"m", age:"18", grade:"S", height:193, bday:"08-15",
+      tags:[["능청"],["친화력"],["맵찔이"]], kind:["치유계"], ability:["불사"],
+      note:["다쳐도 금방 낫는 보건실 단골. 화분은 키우는 족족 죽인다."], img:"" },
+    { name:["연혜성"], rank:["고3 · 1반 · 학생회장"], sex:"m", age:"18", grade:"A", height:187, bday:"11-11",
+      tags:[["능구렁이"],["늘 웃는 얼굴"],["기계치"]], kind:["정신계"], ability:["독심술"],
+      note:["다 알면서 모른 척하는 학생회장."], img:"" },
+  ]},
+  { no:"02", en:"", color:"#E53935", label:["고등부 2학년"], people:[
+    { name:["차무연"], rank:["고2 · 1반 · 반장"], sex:"m", age:"17", grade:"S", height:196, bday:"10-12",
+      tags:[["장난기"],["든든함"],["길치"]], kind:["조작계"], ability:["대기 조종"],
+      note:["장난스러운 반장. 일이 터지면 제일 먼저 뛴다."], img:"" },
+    { name:["홍여울"], rank:["고2 · 1반"], sex:"m", age:"17", grade:"S", height:187, bday:"12-25",
+      tags:[["느긋함"],["다정함"],["아침잠"]], kind:["정신계"], ability:["텔레파시"],
+      note:["오컬트 동아리 「가나안」 부장. 괴담보다 사람을 좋아한다."], img:"" },
+    { name:["명이한"], rank:["고2 · 2반"], sex:"m", age:"17", grade:"S", height:191, bday:"08-10",
+      tags:[["귀찮음"],["무덤덤"],["낮잠"]], kind:["조작계"], ability:["중력 조작"],
+      note:["옥상 구석이 낮잠 자리. 수면 안대를 이마에 걸치고 다닌다."], img:"" },
+  ]},
+  { no:"03", en:"", color:"#F5821F", label:["고등부 1학년"], people:[
+    { name:["탁나비"], rank:["고1 · 1반"], sex:"f", age:"16", grade:"B", height:168, bday:"06-06",
+      tags:[["해맑음"],["4차원"],["해부광"]], kind:["특이계"], ability:["침식 흡수"],
+      note:["해부 실습 날만 기다리는 생물부. 악의는 없는데 선도 없다."], img:"" },
+    { name:["위재이"], rank:["고1 · 2반"], sex:"m", age:"16", grade:"B", height:184, bday:"02-29",
+      tags:[["짠돌이"],["쾌남"],["승부욕"]], kind:["특이계"], ability:["능력 봉인"],
+      note:["매점 내기 상습범. 자꾸 잊어버려서 메모를 달고 산다."], img:"" },
+  ]},
+  { no:"04", en:"", color:"#F5C400", label:["중등부 3학년"], people:[
+    { name:["원새벽"], rank:["중3 · 1반"], sex:"m", age:"15", grade:"A", height:186, bday:"03-06",
+      tags:[["넉살"],["분위기 메이커"],["아재 취향"]], kind:["특이계"], ability:["소환문"],
+      note:["문 하나로 지각을 면한다. 트로트를 듣는다."], img:"" },
+    { name:["채이레"], rank:["중3 · 1반 · 학생회 회계"], sex:"f", age:"15", grade:"S", height:172, bday:"09-09",
+      tags:[["무뚝뚝"],["똑 부러짐"],["허당"]], kind:["감지계"], ability:["감정"],
+      note:["숫자 틀리는 걸 못 참는 전교 1등 후보."], img:"" },
+    { name:["사현서"], rank:["중3 · 2반"], sex:"m", age:"15", grade:"S", height:185, bday:"04-01",
+      tags:[["냉정"],["통제광"],["정리 강박"]], kind:["조작계"], ability:["플라즈마"],
+      note:["각 잡힌 교복에 차가운 말. 쌍둥이 동생을 과보호한다."], img:"" },
+    { name:["사현우"], rank:["중3 · 3반"], sex:"m", age:"15", grade:"S", height:185, bday:"04-02",
+      tags:[["조용함"],["내성적"],["접촉 회피"]], kind:["조작계"], ability:["절대영도"],
+      note:["말끝을 흐리는 쌍둥이 동생. 얼굴엔 늘 반창고."], img:"" },
+    { name:["주연호"], rank:["중3 · 2반"], sex:"m", age:"15", grade:"—", height:184, bday:"12-01",
+      tags:[["시니컬"],["무표정"],["관찰자"]], kind:["특기생"], ability:["체스"],
+      note:["거짓말을 귀신같이 알아채는 체스 우승자."], img:"" },
+    { name:["해원영"], rank:["중3 · 1반"], sex:"f", age:"15", grade:"—", height:165, bday:"05-12",
+      tags:[["밝음"],["노력파"],["고집"]], kind:["특기생"], ability:["응급 처치"],
+      note:["허리에 구급 파우치. 각성시켜 달라고 매일 조른다."], img:"" },
+    { name:["제태하"], rank:["중3 · 3반"], sex:"m", age:"15", grade:"S", height:163, bday:"06-15",
+      tags:[["과격함"],["제멋대로"],["칭찬에 약함"]], kind:["조작계"], ability:["낙뢰"],
+      note:["기분이 나쁘면 형광등이 깜빡인다."], img:"" },
+  ]},
+  { no:"05", en:"", color:"#29ABE2", label:["중등부 2학년"], people:[
+    { name:["백해든"], rank:["중2 · 1반"], sex:"m", age:"14", grade:"S", height:188, bday:"11-03",
+      tags:[["과묵"],["현실주의"],["기계치"]], kind:["조작계"], ability:["전자기 조작"],
+      note:["전기를 다루는 기계치. 예쁜 돌멩이를 모은다."], img:"" },
+    { name:["도의현"], rank:["중2 · 1반 · 선도부"], sex:"m", age:"14", grade:"S", height:188, bday:"06-13",
+      tags:[["성실"],["울보"],["작곡"]], kind:["특이계"], ability:["염동력"],
+      note:["어설프고 성실한 선도부. 음악실에 자주 숨는다."], img:"" },
+    { name:["위새봄"], rank:["중2 · 1반 · 선도부"], sex:"f", age:"14", grade:"B", height:166, bday:"03-21",
+      tags:[["새침"],["부끄럼"],["저질 체력"]], kind:["정신계"], ability:["최면"],
+      note:["칭찬받으면 쑥스러워서 화낸다. 천둥과 벌레가 무섭다."], img:"" },
+    { name:["권파도"], rank:["중2 · 2반"], sex:"f", age:"14", grade:"B", height:170, bday:"10-30",
+      tags:[["무심"],["원칙"],["낯가림"]], kind:["조작계"], ability:["혈액 성형"],
+      note:["무뚝뚝한 경상도 사투리. 제 사람은 확실히 챙긴다."], img:"" },
+    { name:["하늘"], rank:["중2 · 2반"], sex:"m", age:"14", grade:"B", height:185, bday:"12-22",
+      tags:[["멍함"],["실리주의"],["잠꾸러기"]], kind:["감지계"], ability:["예지"],
+      note:["말하다가 까먹고 조용해진다. 기숙사에서 금붕어를 키운다."], img:"" },
+    { name:["천태율"], rank:["중2 · 3반"], sex:"m", age:"14", grade:"A", height:186, bday:"07-17",
+      tags:[["유들유들"],["농담"],["친화력"]], kind:["치유계"], ability:["상처 전이"],
+      note:["야구점퍼를 걸친 부산 출신. 하는 말의 반이 농담."], img:"" },
+    { name:["태사랑"], rank:["중2 · 3반"], sex:"f", age:"14", grade:"—", height:158, bday:"02-14",
+      tags:[["사교적"],["정보통"],["미식가"]], kind:["특기생"], ability:["토론"],
+      note:["교내 소문 정보통. 동생 자랑을 입에 달고 산다."], img:"" },
+    { name:["명유한"], rank:["중2 · 2반"], sex:"m", age:"14", grade:"A", height:176, bday:"03-14",
+      tags:[["잘 웃음"],["수줍음"],["살가움"]], kind:["특이계"], ability:["증폭"],
+      note:["실기 시간마다 여기저기 불려 다닌다. 리미터를 두 개 찬다."], img:"" },
+  ]},
+  { no:"06", en:"", color:"#7ED321", label:["중등부 1학년"], people:[
+    { name:["편도아"], rank:["중1 · 1반"], sex:"f", age:"13", grade:"A", height:159, bday:"04-23",
+      tags:[["과묵"],["침착"],["허술"]], kind:["특이계"], ability:["결계"],
+      note:["과묵하고 침착한데 의외로 허술하다."], img:"" },
+    { name:["남라온"], rank:["중1 · 2반"], sex:"f", age:"13", grade:"—", height:163, bday:"05-05",
+      tags:[["명랑"],["대담"],["정면돌파"]], kind:["특기생"], ability:["드론"],
+      note:["직접 만든 드론을 몰고 다닌다."], img:"" },
+    { name:["서혜준"], rank:["중1 · 1반"], sex:"m", age:"13", grade:"S", height:186, bday:"08-08",
+      tags:[["다혈질"],["충동적"],["대식가"]], kind:["조작계"], ability:["기폭"],
+      note:["과학실 연기 경보 단골."], img:"" },
+    { name:["단우주"], rank:["중1 · 2반"], sex:"m", age:"13", grade:"C", height:179, bday:"01-19",
+      tags:[["괴짜"],["집돌이"],["단것"]], kind:["감지계"], ability:["절대 기억력"],
+      note:["도서관 붙박이 천재. 괴담 기록을 전부 외운다."], img:"" },
+    { name:["편유월"], rank:["중1 · 2반"], sex:"f", age:"13", grade:"S", height:154, bday:"10-31",
+      tags:[["느긋함"],["실험광"],["네일아트"]], kind:["조작계"], ability:["맹독"],
+      note:["맛이 이상한 쿠키를 구워 나눠 준다."], img:"" },
+  ]},
+  { no:"07", en:"", color:"#9AA0A8", label:["교직원"], people:[
+    { name:["남궁헌"], rank:["교장"], sex:"m", age:"43", grade:"S", height:183, bday:"01-01",
+      tags:[["노련함"],["속내를 감춤"],["홍차"]], kind:["특이계"], ability:["시간 열람"],
+      note:["교장실을 자주 비운다. 결정적인 말은 아낀다."], img:"" },
+    { name:["강서하"], rank:["교감"], sex:"f", age:"34", grade:"S", height:174, bday:"05-31",
+      tags:[["만성 피로"],["귀차니즘"],["블랙커피"]], kind:["강화계"], ability:["신체 극한 강화"],
+      note:["결재는 미루고 옥상으로 사라진다. 큰일은 혼자 끝낸다."], img:"" },
+    { name:["해원결"], rank:["보건교사"], sex:"m", age:"31", grade:"S", height:181, bday:"05-01",
+      tags:[["다정"],["침착"],["과보호"]], kind:["특이계"], ability:["연령 조작"],
+      note:["학생을 부모처럼 챙기는 보건실 주인."], img:"" },
+    { name:["류이준"], rank:["생활지도부장 · 사감"], sex:"m", age:"36", grade:"B", height:183, bday:"",
+      tags:[["원칙주의"],["과묵"],["꼼꼼함"]], kind:["정신계"], ability:["진정"],
+      note:["호루라기와 출석부. 통금과 점호를 지킨다."], img:"" },
+    { name:["오세린"], rank:["과학 · 이능 실습 교사"], sex:"f", age:"29", grade:"B", height:170, bday:"",
+      tags:[["털털함"],["무던함"],["담담함"]], kind:["감지계"], ability:["이능 흔적 감지"],
+      note:["몰래 쓴 이능을 색으로 잡아낸다."], img:"" },
+  ]},
+];
+
+/* ───────── 화면 글자 ───────── */
+const LANGS = [
+  { k:"ko",   btn:"KO",     html:"ko" },
+];
+const UI = {
+  title:  ["명부","Personnel Records","人事記録","人事记录","人事記錄","Expedientes"],
+  all:    ["전체","All","全体","全部","全部","Todos"],
+  search: ["이름 · 이능 · 계열 검색","Search name · ability · type","名前・異能・系統で検索","搜索姓名 · 异能 · 系别","搜尋姓名 · 異能 · 系別","Buscar nombre · habilidad · tipo"],
+  empty:  ["해당하는 기록이 없습니다.","No matching records.","該当する記録はありません。","没有符合的记录。","沒有符合的記錄。","No hay registros que coincidan."],
+  grade:  ["등급","Class","等級","等级","等級","Clase"],
+  kind:   ["계열","Type","系統","系别","系別","Tipo"],
+  ability:["이능","Ability","異能","异能","異能","Habilidad"],
+  height: ["키","Height","身長","身高","身高","Altura"],
+  bday:   ["생일","Birthday","誕生日","生日","生日","Cumpleaños"],
+  soon:   ["업데이트 예정","Coming soon","近日追加","即将更新","即將更新","Próximamente"],
+  close:  ["닫기","Close","閉じる","关闭","關閉","Cerrar"],
+};
+const SEX = { m:["남","M","男","男","男","H"], f:["여","F","女","女","女","M"] };
+function fmtGrade(g, li){
+  if(g==="—") return "—";
+  return [g+"급", g+"-Class", g+"級", g+"级", g+"級", "Clase "+g][li];
+}
+function fmtBday(s, li){
+  const [m,d] = s.split('-').map(Number);
+  const EN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const ES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  return [m+"월 "+d+"일", EN[m-1]+" "+d, m+"月"+d+"日", m+"月"+d+"日", m+"月"+d+"日", d+" de "+ES[m-1]][li];
+}
+function fmtAge(a, li){
+  if(a.endsWith("s?")){ const n=a.slice(0,-2);
+    return [n+"대 추정","est. "+n+"s",n+"代と推定","推测"+n+"多岁","推測"+n+"多歲","unos "+n+" (est.)"][li]; }
+  return [a+"세",a,a+"歳",a+"岁",a+"歲",a+" años"][li];
+}
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let li = 0, cur = 'all', query = '';
+const pick = arr => arr[li] ?? arr[0];
+
+/* 언어: 주소 ?lang=ja → 지난번 선택 → 한국어 */
+(function(){
+  let want = new URLSearchParams(location.search).get('lang');
+  if(!want){ try{ want = localStorage.getItem('cr-lang'); }catch(e){} }
+  const i = LANGS.findIndex(l=>l.k===want || (want==='zh-hans'&&l.k==='hans') || (want==='zh-hant'&&l.k==='hant'));
+  if(i>=0) li = i;
+})();
+
+const total = DEPTS.reduce((n,d)=>n+d.people.length,0);
+const info = p => SEX[p.sex][li] + ' · ' + fmtAge(p.age, li);
+function rows(p, withGrade){
+  const r = (k,v) => `<div><em>${pick(UI[k])}</em><span>${v}</span></div>`;
+  return `<div class="rows">` +
+    (withGrade ? r('grade', fmtGrade(p.grade,li)) : '') +
+    r('kind', esc(pick(p.kind))) + r('ability', esc(pick(p.ability))) +
+    (withGrade && p.height ? r('height', p.height+' cm') : '') +
+    (withGrade && p.bday ? r('bday', fmtBday(p.bday,li)) : '') +
+    `</div>`;
+}
+function chrome(){
+  document.documentElement.lang = LANGS[li].html;
+  document.title = pick(UI.title) + ' · 국립 청람이능학교';
+  $('#ttl').textContent = pick(UI.title);
+  const soonN = DEPTS.reduce((n,d)=>n+d.people.filter(p=>p.soon).length,0);
+  $('#cnt').textContent = '학생 · 교직원 ' + (total-soonN) + '명';
+  $('#q').placeholder = pick(UI.search);
+  $('#empty').textContent = pick(UI.empty);
+  $('#langs').innerHTML = LANGS.map((l,i)=>`<button class="${i===li?'on':''}" data-i="${i}" lang="${l.html}">${l.btn}</button>`).join('');
+  $('#chips').innerHTML =
+    `<button class="chip${cur==='all'?' on':''}" data-k="all"><b>00</b>${pick(UI.all)}</button>` +
+    DEPTS.map(d=>`<button class="chip${cur===d.no?' on':''}" data-k="${d.no}" style="--c:${d.color}"><b>${d.no}</b>${esc(pick(d.label))}</button>`).join('');
+}
+function render(){
+  const q = query.trim().toLowerCase();
+  let shown = 0;
+  $('#list').innerHTML = DEPTS.filter(d=>cur==='all'||d.no===cur).map(d=>{
+    const ps = d.people.map((p,i)=>({p,i})).filter(({p})=>!q ||
+      [...p.name,...p.rank,...p.kind,...p.ability,fmtGrade(p.grade,li),...d.label].join(' ').toLowerCase().includes(q));
+    if(!ps.length) return '';
+    shown += ps.length;
+    const sub = '';
+    return `<section class="dept" id="d${d.no}" style="--c:${d.color}">
+      <div class="dept-h"><span class="no">${d.no}</span><h2>${esc(pick(d.label))}</h2><span class="ko">${sub}</span><span class="n">${ps.length} / ${d.people.length}</span></div>
+      <div class="grid">${ps.map(({p,i})=>`
+        <button class="card${p.soon?' is-soon':''}" data-d="${d.no}" data-i="${i}">
+          <div class="ph${p.img?'':' noimg'}" style="${p.img?`background-image:url('${esc(p.img)}')`:''}"><span class="gr">${fmtGrade(p.grade,li)}</span>${p.soon?`<span class="soon">${pick(UI.soon)}</span>`:''}</div>
+          <div class="bd"><div class="nm"><b>${esc(pick(p.name))}</b><span>${info(p)}</span></div><div class="rk">${esc(pick(p.rank))}</div>${rows(p,false)}</div>
+        </button>`).join('')}</div></section>`;
+  }).join('');
+  $('#empty').style.display = shown ? 'none' : 'block';
+}
+$('#langs').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  li = +b.dataset.i;
+  try{ localStorage.setItem('cr-lang', LANGS[li].k); }catch(e){}
+  const u = new URL(location.href); u.searchParams.set('lang', LANGS[li].k); history.replaceState(null,'',u);
+  chrome(); render();
+});
+$('#chips').addEventListener('click', e=>{
+  const b = e.target.closest('.chip'); if(!b) return;
+  cur = b.dataset.k;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', c===b));
+  render();
+  window.scrollTo({top: $('#list').offsetTop - 70});
+});
+$('#q').addEventListener('input', e=>{ query = e.target.value; render(); });
+
+function openP(dn,i){
+  const d = DEPTS.find(x=>x.no===dn), p = d.people[i];
+  const box = $('#box');
+  box.style.setProperty('--c', d.color);
+  box.innerHTML = `<button class="x" aria-label="${pick(UI.close)}">×</button>
+    <div class="big${p.img?'':' noimg'}">${p.img?`<img src="${esc(p.img)}" alt="${esc(pick(p.name))}">`:''}</div>
+    <div class="info"><div class="dp">${esc(pick(d.label))}</div>
+      <h3>${esc(pick(p.name))}</h3><div class="meta">${info(p)}</div>
+      <div class="rkrow"><span class="rk2">${esc(pick(p.rank))}</span>${p.soon?`<span class="soon2">${pick(UI.soon)}</span>`:''}</div>${rows(p,true)}${p.note?`<p class="note">${esc(pick(p.note))}</p>`:''}${p.tags?`<div class="tags">${p.tags.map(x=>`<span>${esc(pick(x))}</span>`).join('')}</div>`:''}</div>`;
+  $('#dlg').classList.add('on');
+}
+$('#list').addEventListener('click', e=>{ const c = e.target.closest('.card'); if(c) openP(c.dataset.d, +c.dataset.i); });
+$('#dlg').addEventListener('click', e=>{ if(e.target.id==='dlg' || e.target.closest('.x')) $('#dlg').classList.remove('on'); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') $('#dlg').classList.remove('on'); });
+chrome(); render();
+</script>
+</body>
+</html>
