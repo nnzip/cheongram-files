@@ -129,6 +129,7 @@ html:lang(ja) body,html:lang(zh-Hans) body,html:lang(zh-Hant) body{font-family:i
 .band .bn{flex:1;white-space:nowrap}
 .band .be{font-size:9px;letter-spacing:.08em;opacity:.7;text-align:right}
 .hero h1 i{color:var(--red)}
+.ph .gr{left:12px;bottom:8px;background:none;padding:0;border-radius:0;font-family:inherit;font-size:36px;font-weight:900;letter-spacing:-.02em;line-height:1;color:#f8f4ea;text-shadow:0 1px 8px rgba(42,53,80,.6)}
 </style>
 </head>
 <body>
@@ -285,12 +286,13 @@ const UI = {
   empty:  ["해당하는 기록이 없습니다.","No matching records.","該当する記録はありません。","没有符合的记录。","沒有符合的記錄。","No hay registros que coincidan."],
   grade:  ["등급","Class","等級","等级","等級","Clase"],
   kind:   ["계열","Type","系統","系别","系別","Tipo"],
+  talent: ["특기","Talent","特技","特长","特長","Talento"],
   ability:["이능","Ability","異能","异能","異能","Habilidad"],
   height: ["키","Height","身長","身高","身高","Altura"],
   bday:   ["생일","Birthday","誕生日","生日","生日","Cumpleaños"],
   soon:   ["업데이트 예정","Coming soon","近日追加","即将更新","即將更新","Próximamente"],
   close:  ["닫기","Close","閉じる","关闭","關閉","Cerrar"],
-  school: ["국립 청람이능학교","Cheongram National Esper School","国立清嵐異能学校","国立清岚异能学校","國立清嵐異能學校","Escuela Nacional de Espers Cheongram"],
+  school: ["국립 청람이능학교","Cheongram National Esper School","国立青嵐異能学校","国立青岚异能学校","國立青嵐異能學校","Escuela Nacional de Espers Cheongram"],
   count:  [n=>"학생 · 교직원 "+n+"명",n=>n+" students · staff",n=>"生徒・教職員 "+n+"名",n=>"学生 · 教职员 "+n+"名",n=>"學生 · 教職員 "+n+"名",n=>n+" alumnos · personal"],
 };
 const SEX = { m:["남","M","男","男","男","H"], f:["여","F","女","女","女","M"] };
@@ -328,8 +330,8 @@ const info = p => SEX[p.sex][li] + ' · ' + fmtAge(p.age, li);
 function rows(p, withGrade){
   const r = (k,v) => `<div><em>${pick(UI[k])}</em><span>${v}</span></div>`;
   return `<div class="rows">` +
-    (withGrade ? r('grade', fmtGrade(p.grade,li)) : '') +
-    r('kind', esc(pick(p.kind))) + r('ability', esc(pick(p.ability))) +
+    (withGrade && p.grade!=='—' ? r('grade', fmtGrade(p.grade,li)) : '') +
+    r('kind', esc(pick(p.kind))) + r(p.kind[0]==='특기생'?'talent':'ability', esc(pick(p.ability))) +
     (withGrade && p.height ? r('height', p.height+' cm') : '') +
     (withGrade && p.bday ? r('bday', fmtBday(p.bday,li)) : '') +
     `</div>`;
@@ -361,7 +363,7 @@ function render(){
       <div class="dept-h"><span class="no">${d.no}</span><h2>${esc(pick(d.label))}</h2><span class="ko">${sub}</span><span class="n">${ps.length} / ${d.people.length}</span></div>
       <div class="grid">${ps.map(({p,i})=>`
         <button class="card${p.soon?' is-soon':''}" data-d="${d.no}" data-i="${i}">
-          <div class="ph${p.img?'':' noimg'}" style="${p.img?`background-image:url('${esc(p.img)}')`:''}"><span class="gr">${fmtGrade(p.grade,li)}</span>${p.soon?`<span class="soon">${pick(UI.soon)}</span>`:''}</div>
+          <div class="ph${p.img?'':' noimg'}" style="${p.img?`background-image:url('${esc(p.img)}')`:''}">${p.grade!=='—'?`<span class="gr">${p.grade}</span>`:''}${p.soon?`<span class="soon">${pick(UI.soon)}</span>`:''}</div>
           <div class="bd"><div class="nm"><b>${esc(pick(p.name))}</b><span>${info(p)}</span></div><div class="rk">${esc(pick(p.rank))}</div>${rows(p,false)}</div>
         </button>`).join('')}</div></section>`;
   }).join('');
