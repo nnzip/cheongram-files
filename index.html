@@ -97,6 +97,13 @@ html:lang(ja) body,html:lang(zh-Hans) body,html:lang(zh-Hant) body{font-family:i
 .noimg::after{content:"NO IMAGE";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--dim)}
 .ph .soon{position:absolute;right:10px;top:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:1px;color:var(--ink);background:rgba(248,244,234,.85);border:1px dashed var(--c);border-radius:5px;padding:3px 7px}
 .card.is-soon .ph{filter:grayscale(.45) brightness(.85)}
+.card.is-out{opacity:.5}
+.card.is-out .ph,.box.is-out .big{filter:grayscale(1) contrast(.8) brightness(1.05)}
+.card.is-out:hover{opacity:.75}
+.card.is-out .nm b:not(.gl){text-decoration:line-through;text-decoration-thickness:1px}
+.ph .out{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) rotate(-8deg);text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#f8f4ea;background:rgba(43,52,77,.82);padding:8px 6px;filter:none}
+.box .out2{display:inline-block;font-size:11px;color:var(--mut);border:1px solid var(--dim);border-radius:5px;padding:1px 8px}
+.box .outnote{font-size:12px;color:var(--mut);margin-top:10px}
 .box .rkrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
 .box .rkrow .rk2{margin-top:0}
 .box .soon2{display:inline-block;font-size:11px;color:var(--ink);border:1px dashed var(--c);border-radius:5px;padding:1px 8px}
@@ -128,6 +135,7 @@ html:lang(ja) body,html:lang(zh-Hans) body,html:lang(zh-Hant) body{font-family:i
 .band .seal{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;padding-bottom:2px}
 .band .bn{flex:1;white-space:nowrap}
 .band .be{font-size:9px;letter-spacing:.08em;opacity:.7;text-align:right}
+@media (max-width:640px){.band-in{flex-wrap:wrap;row-gap:8px}.band .be{display:none}.band .langs{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;overflow-x:auto}.band .langs button{flex:1;padding:5px 4px;white-space:nowrap}}
 .hero h1 i{color:var(--red)}
 .nm b.gl{color:var(--c);margin-right:-2px}
 </style>
@@ -326,6 +334,8 @@ const UI = {
   ability:["이능","Ability","異能","异能","異能","Habilidad"],
   height: ["키","Height","身長","身高","身高","Altura"],
   bday:   ["생일","Birthday","誕生日","生日","生日","Cumpleaños"],
+  out:    ["","Not in EN version","","","","No está en la versión ES"],
+  outnote:["","Left out of the English bot to fit its length limit. This character appears in the Korean, Japanese and Chinese versions.","","","","Quedó fuera del bot en español por el límite de texto. Aparece en las versiones en coreano, japonés y chino."],
   soon:   ["업데이트 예정","Coming soon","近日追加","即将更新","即將更新","Próximamente"],
   close:  ["닫기","Close","閉じる","关闭","關閉","Cerrar"],
   school: ["국립 청람이능학교","Cheongram National Esper School","国立清嵐異能学校","国立清岚异能学校","國立清嵐異能學校","Escuela Nacional de Espers Cheongram"],
@@ -352,6 +362,9 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let li = 0, cur = 'all', query = '';
 const pick = arr => arr[li] ?? arr[0];
+/* 영어·스페인어 봇 글자수 때문에 빠진 인물 */
+const OUT = ['권파도','태사랑','주연호','천태율','탁나비','위새봄','서혜준'];
+const isOut = p => (LANGS[li].k==='en'||LANGS[li].k==='es') && OUT.includes(p.name[0]);
 
 /* 언어: 주소 ?lang=ja → 지난번 선택 → 한국어 */
 (function(){
@@ -377,7 +390,7 @@ function chrome(){
   document.title = pick(UI.title) + ' · ' + pick(UI.school);
   $('.bn').textContent = pick(UI.school);
   $('#ttl').textContent = pick(UI.title);
-  const soonN = DEPTS.reduce((n,d)=>n+d.people.filter(p=>p.soon).length,0);
+  const soonN = DEPTS.reduce((n,d)=>n+d.people.filter(p=>p.soon||isOut(p)).length,0);
   $('#cnt').textContent = pick(UI.count)(total-soonN);
   $('#q').placeholder = pick(UI.search);
   $('#empty').textContent = pick(UI.empty);
@@ -398,8 +411,8 @@ function render(){
     return `<section class="dept" id="d${d.no}" style="--c:${d.color}">
       <div class="dept-h"><span class="no">${d.no}</span><h2>${esc(pick(d.label))}</h2><span class="ko">${sub}</span><span class="n">${ps.length} / ${d.people.length}</span></div>
       <div class="grid">${ps.map(({p,i})=>`
-        <button class="card${p.soon?' is-soon':''}" data-d="${d.no}" data-i="${i}">
-          <div class="ph${p.img?'':' noimg'}" style="${p.img?`background-image:url('${esc(p.img)}')`:''}">${p.soon?`<span class="soon">${pick(UI.soon)}</span>`:''}</div>
+        <button class="card${p.soon?' is-soon':''}${isOut(p)?' is-out':''}" data-d="${d.no}" data-i="${i}">
+          <div class="ph${p.img?'':' noimg'}" style="${p.img?`background-image:url('${esc(p.img)}')`:''}">${isOut(p)?`<span class="out">${pick(UI.out)}</span>`:p.soon?`<span class="soon">${pick(UI.soon)}</span>`:''}</div>
           <div class="bd"><div class="nm">${p.grade!=='—'?`<b class="gl">${p.grade}</b>`:''}<b>${esc(pick(p.name))}</b><span>${info(p)}</span></div><div class="rk">${esc(pick(p.rank))}</div>${rows(p,false)}</div>
         </button>`).join('')}</div></section>`;
   }).join('');
@@ -425,11 +438,12 @@ function openP(dn,i){
   const d = DEPTS.find(x=>x.no===dn), p = d.people[i];
   const box = $('#box');
   box.style.setProperty('--c', d.color);
+  box.classList.toggle('is-out', isOut(p));
   box.innerHTML = `<button class="x" aria-label="${pick(UI.close)}">×</button>
     <div class="big${p.img?'':' noimg'}">${p.img?`<img src="${esc(p.img)}" alt="${esc(pick(p.name))}">`:''}</div>
     <div class="info"><div class="dp">${esc(pick(d.label))}</div>
       <h3>${esc(pick(p.name))}</h3><div class="meta">${info(p)}</div>
-      <div class="rkrow"><span class="rk2">${esc(pick(p.rank))}</span>${p.soon?`<span class="soon2">${pick(UI.soon)}</span>`:''}</div>${rows(p,true)}${p.note?`<p class="note">${esc(pick(p.note))}</p>`:''}${p.tags?`<div class="tags">${p.tags.map(x=>`<span>${esc(pick(x))}</span>`).join('')}</div>`:''}</div>`;
+      <div class="rkrow"><span class="rk2">${esc(pick(p.rank))}</span>${isOut(p)?`<span class="out2">${pick(UI.out)}</span>`:p.soon?`<span class="soon2">${pick(UI.soon)}</span>`:''}</div>${isOut(p)?`<p class="outnote">${pick(UI.outnote)}</p>`:''}${rows(p,true)}${p.note?`<p class="note">${esc(pick(p.note))}</p>`:''}${p.tags?`<div class="tags">${p.tags.map(x=>`<span>${esc(pick(x))}</span>`).join('')}</div>`:''}</div>`;
   $('#dlg').classList.add('on');
 }
 $('#list').addEventListener('click', e=>{ const c = e.target.closest('.card'); if(c) openP(c.dataset.d, +c.dataset.i); });
